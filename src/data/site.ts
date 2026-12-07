@@ -112,13 +112,16 @@ export type MomentId = (typeof ONE_SHOW.moments)[number]['id'];
    Every picture on the home shows this one show, invented, with these figures
    (briefing, "O concerto de exemplo"; the date moved to Sat 12 Sep 2026, a
    Saturday, on Filipe's call). The names nobody gave are ours, the same in
-   every picture: listed in the handoff. Amounts add up: 6,000 − 750 = 5,250;
+   every picture: listed in the handoff. The address is invented too: there
+   is no Auroraufer in Berlin. It is also in the day sheet and the accounts
+   PDF (public/files) and in public/img/day-sheet-p1.jpg, so changing it means
+   making those again. Amounts add up: 6,000 − 750 = 5,250;
    − 900 commission = 4,350; ÷ 3 members = 1,450. */
 export const SHOW = {
   artist: 'The Sundowners',
   venue: 'Aurora Hall',
   city: 'Berlin',
-  address: 'Köpenicker Str. 70, 10179 Berlin, Germany',
+  address: 'Auroraufer 12, 10179 Berlin, Germany',
   representation: 'Halden Artists',
   manager: 'Clara Weiss',
   tourManager: 'Sam Ortega',
@@ -183,7 +186,7 @@ export const FRAGMENTS = {
     /* The one item that opens. */
     open: {
       item: 'loadin',
-      location: { label: 'Location', address: 'Köpenicker Str. 70, 10179 Berlin', action: 'Open in maps' },
+      location: { label: 'Location', address: 'Auroraufer 12, 10179 Berlin', action: 'Open in maps' },
       notes: { label: 'Notes', text: 'Rear dock on the Schillingbrücke side. Ask for Jonas at the stage door.' },
       attachments: { label: 'Attachments · 1', file: 'Aurora Hall – Stage plot.pdf' },
     },
