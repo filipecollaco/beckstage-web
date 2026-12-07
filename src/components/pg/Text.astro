@@ -1,0 +1,9 @@
+---
+/* A line of copy, with hello@beckstage.music in it as a link that opens the email. */
+import { LINKS } from '../../data/site';
+
+interface Props { text: string }
+const { text } = Astro.props;
+const k = text.indexOf(LINKS.email);
+---
+{k < 0 ? text : <>{text.slice(0, k)}<a class="pg-mail" href={`mailto:${LINKS.email}`}>{LINKS.email}</a>{text.slice(k + LINKS.email.length)}</>}

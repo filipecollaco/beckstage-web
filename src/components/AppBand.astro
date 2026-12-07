@@ -1,0 +1,25 @@
+---
+/* The app band: GET THE APP, the line, the stores' official badges and, on
+   desktop, the QR code. Until the store links are set the badges open /app,
+   the page the QR code opens (public/qr-app.svg → https://beckstage.music/app). */
+import { APPS, LINKS } from '../data/site';
+
+const stores = [
+  { href: LINKS.appStore ?? LINKS.appPage, src: '/badges/app-store-badge.svg', alt: 'Download on the App Store', w: 144 },
+  { href: LINKS.googlePlay ?? LINKS.appPage, src: '/badges/google-play-badge.png', alt: 'Get it on Google Play', w: 162 },
+];
+---
+<section class="app-band">
+  <div class="bk-wrap app-band-inner">
+    <div class="app-band-copy">
+      <p class="app-band-label">{APPS.label}</p>
+      <h2>{APPS.line}</h2>
+    </div>
+    <div class="app-band-get">
+      <div class="app-band-badges">
+        {stores.map((s) => <a class="store-badge-img" href={s.href}><img src={s.src} alt={s.alt} height="48" width={s.w} /></a>)}
+      </div>
+      <a class="app-band-qr" href={LINKS.appPage} tabindex="-1" aria-hidden="true"><img src="/qr-app.svg" alt="" width="84" height="84" /></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,91 @@
+---
+/* /how-it-works: the example show, from the day it's booked to the day its
+   books close. Ten steps in five groups, every one in view with its number,
+   title, sentence and screen; the button after Show day; the doors at the end. */
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import '../styles/audience.css';
+import '../styles/pages.css';
+import '../styles/app-shots.css';
+
+import Nav from '../components/Nav.astro';
+import AccountButton from '../components/aud/AccountButton.astro';
+import HomeClose from '../components/HomeClose.astro';
+import Footer from '../components/Footer.astro';
+import { Icon } from '../components/icons';
+import PhoneItinerary from '../components/app/PhoneItinerary';
+import { CrewBlock, ContactsBlock, VenueBlock } from '../components/app/WebBooking';
+import { Balance, EarningsQuestion, Waterfall } from '../components/app/Money';
+import { MonthColumn } from '../components/app/Bookings';
+import { OpenWorksheet, PhoneHome, PhoneNewBooking, ReceiptPhoto } from '../components/app/Steps';
+import { HOW as P, LINKS } from '../data/site';
+
+const tone = { booked: 'bg', before: 'alt', day: 'bg', after: 'alt', next: 'bg' } as Record<string, string>;
+---
+<Base title={P.meta.title} description={P.meta.description} path={LINKS.howItWorks} og="/og-how-it-works.png">
+  <header class="hv2 hx pg-top">
+    <Nav bar="hero" />
+    <div class="bk-wrap hx-copy pg-copy">
+      <p class="ah-label">{P.hero.label}</p>
+      <h1 class="bk-h1">{P.hero.h1}</h1>
+      <p class="hv2-sub">{P.hero.sub}</p>
+      <p class="pg-sub2">{P.hero.small}</p>
+    </div>
+  </header>
+
+  <main>
+    {P.groups.map((g) => (
+      <>
+        <section class:list={['hw-group', `is-${tone[g.id]}`]} aria-labelledby={`hw-${g.id}`}>
+          <div class="bk-wrap">
+            <h2 class="bk-eyebrow hw-label" id={`hw-${g.id}`}>{g.label}</h2>
+            <ol class="hw-steps" start={g.steps[0].n}>
+              {g.steps.map((s) => (
+                <li class="hw-step">
+                  <div class="hw-text">
+                    <span class="hw-n" aria-hidden="true">{s.n}</span>
+                    <h3 class="hw-title">{s.title}</h3>
+                    <p class="hw-line">{s.line}</p>
+                    {s.links?.map((l) => (
+                      <a class="bk-more hw-link" href={l.href} download={l.href.startsWith('/files/') ? '' : undefined}>{l.label}<Icon name={l.href.startsWith('/files/') ? 'arrowDown' : 'arrow'} size={16} /></a>
+                    ))}
+                    {s.download ? (
+                      <p class="hw-download">
+                        <span>{s.download.label}</span>
+                        {s.download.files.map((f) => (
+                          <><span class="hw-dot" aria-hidden="true">·</span><a class="bk-more" href={f.href} download>{f.label}<Icon name="arrowDown" size={16} /></a></>
+                        ))}
+                      </p>
+                    ) : null}
+                  </div>
+                  <div class:list={['hw-shot', `hw-shot-${s.n}`]} aria-hidden="true">
+                    {s.n === 1 && <div class="hw-phone"><PhoneNewBooking /></div>}
+                    {s.n === 2 && <div class="hw-block"><CrewBlock /></div>}
+                    {s.n === 3 && <div class="hw-phone"><PhoneItinerary /></div>}
+                    {s.n === 4 && <div class="hw-block hw-stack"><VenueBlock /><ContactsBlock /></div>}
+                    {s.n === 5 && <img class="hw-sheet" src="/img/day-sheet-p1.jpg" alt="" width="1191" height="1685" loading="lazy" />}
+                    {s.n === 6 && <div class="hw-phone"><PhoneHome /></div>}
+                    {s.n === 7 && <div class="hw-acc"><div class="hw-acc-ws"><OpenWorksheet /></div><div class="hw-acc-wsm"><OpenWorksheet size="mobile" /></div><div class="hw-acc-rc"><ReceiptPhoto /></div></div>}
+                    {s.n === 8 && <div class="hw-close"><div class="hw-close-q"><EarningsQuestion /></div><div class="hw-close-wf"><Waterfall /></div></div>}
+                    {s.n === 9 && <div class="hw-bal"><Balance /></div>}
+                    {s.n === 10 && <div class="ax-piece ax-month"><MonthColumn /></div>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+        {g.id === 'day' && (
+          <section class="hw-mid">
+            <div class="bk-wrap hw-mid-inner"><AccountButton href={P.mid.href} event="how+middle" /></div>
+          </section>
+        )}
+      </>
+    ))}
+    <HomeClose />
+  </main>
+
+  <Footer />
+</Base>

@@ -1,0 +1,24 @@
+---
+/* Three numbered steps, in order and all in view, under their title; the
+   picture, if any, beside them. */
+interface Props {
+  id: string;
+  data: { h2: string; steps: { title: string; line: string }[] };
+  tone?: 'bg' | 'alt';
+}
+const { id, data, tone = 'bg' } = Astro.props;
+const has = Astro.slots.has('default');
+---
+<section class:list={['st-section', `is-${tone}`]} aria-labelledby={`${id}-h2`}>
+  <div class:list={['bk-wrap st-grid', { 'has-shot': has }]}>
+    <div class="st-copy">
+      <h2 class="bk-h2 st-h2" id={`${id}-h2`}>{data.h2}</h2>
+      <ol class="st-steps">
+        {data.steps.map((s, i) => (
+          <li><span class="iv-n" aria-hidden="true">{i + 1}</span><div><h3>{s.title}</h3><p>{s.line}</p></div></li>
+        ))}
+      </ol>
+    </div>
+    {has && <div class="st-shot" aria-hidden="true"><slot /></div>}
+  </div>
+</section>

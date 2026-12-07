@@ -1,0 +1,19 @@
+---
+/* /crew · What you get: the home card's line as the title, then the five
+   things, each a title and its line; the pictures beside them. */
+interface Props {
+  data: { h2: string; items: { title: string; line: string }[] };
+}
+const { data } = Astro.props;
+---
+<section class="gt-section" aria-labelledby="gt-h2">
+  <div class="bk-wrap">
+    <h2 class="bk-h2 gt-h2" id="gt-h2">{data.h2}</h2>
+    <div class="gt-grid">
+      <ul class="gt-list">
+        {data.items.map((it) => <li><h3>{it.title}</h3><p>{it.line}</p></li>)}
+      </ul>
+      <div class="gt-shots" aria-hidden="true"><slot /></div>
+    </div>
+  </div>
+</section>

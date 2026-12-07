@@ -1,0 +1,34 @@
+---
+/* One show, three views: the organizer's page on the web (`Manager`), the
+   day on a phone (`Tour manager`) and the invite on a phone (`Musician`).
+   Each view carries its label. A phone shows the Tour manager alone. Drawn in
+   HTML (src/components/app), so nothing here waits for a script; the
+   pictures are decorative to a screen reader, the labels are not. */
+import { HERO } from '../data/site';
+import { Icon } from './icons';
+import WebBooking from './app/WebBooking';
+import PhoneItinerary from './app/PhoneItinerary';
+import PhoneInvite from './app/PhoneInvite';
+const v = HERO.views;
+---
+<section class="hs-show">
+  <div class="bk-wrap">
+    <div class="hs-fit">
+      <div class="hs-stage">
+        <figure class="hs-view hs-view-web">
+          <figcaption class="hs-tag">{v.manager}</figcaption>
+          <div class="hs-shot" aria-hidden="true"><WebBooking /></div>
+        </figure>
+        <figure class="hs-view hs-view-tm">
+          <figcaption class="hs-tag">{v.tourManager}</figcaption>
+          <div class="hs-shot" aria-hidden="true"><PhoneItinerary /></div>
+        </figure>
+        <figure class="hs-view hs-view-mu">
+          <figcaption class="hs-tag">{v.musician}</figcaption>
+          <div class="hs-shot" aria-hidden="true"><PhoneInvite /></div>
+        </figure>
+      </div>
+    </div>
+    <a class="bk-more is-dark" href={HERO.link.href}>{HERO.link.label}<Icon name="arrow" size={16} /></a>
+  </div>
+</section>

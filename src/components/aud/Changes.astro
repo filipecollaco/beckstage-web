@@ -1,0 +1,31 @@
+---
+/* What changes: the label, then each change, its title and its line. A
+   change can bring its picture (named slots `shot-0`, `shot-1`…): those are
+   rows of their own, text beside the picture; the others share a grid. */
+interface Props {
+  data: { label: string; items: { title: string; line: string }[] };
+  /** How many of the first items have a picture. */
+  shots?: number;
+}
+const { data, shots = 0 } = Astro.props;
+const withShot = data.items.slice(0, shots);
+const plain = data.items.slice(shots);
+---
+<section class="ch-section" aria-labelledby="ch-label">
+  <div class="bk-wrap">
+    <h2 class="bk-eyebrow ch-label" id="ch-label">{data.label}</h2>
+    {withShot.map((it, i) => (
+      <div class="ch-row">
+        <div class="ch-text"><h3 class="ch-title">{it.title}</h3><p class="ch-line">{it.line}</p></div>
+        <div class="ch-shot" aria-hidden="true">
+          {i === 0 ? <slot name="shot-0" /> : i === 1 ? <slot name="shot-1" /> : <slot name="shot-2" />}
+        </div>
+      </div>
+    ))}
+    {plain.length > 0 && (
+      <div class:list={['ch-grid', `ch-n${plain.length}`, { 'is-after': shots > 0 }]}>
+        {plain.map((it) => <div class="ch-item"><h3 class="ch-title">{it.title}</h3><p class="ch-line">{it.line}</p></div>)}
+      </div>
+    )}
+  </div>
+</section>

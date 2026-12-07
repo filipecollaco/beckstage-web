@@ -1,0 +1,45 @@
+---
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import '../styles/audience.css';
+import '../styles/app-shots.css';
+
+import AudienceHero from '../components/aud/AudienceHero.astro';
+import Changes from '../components/aud/Changes.astro';
+import Invited from '../components/Invited.astro';
+import Steps from '../components/aud/Steps.astro';
+import Quotes from '../components/Quotes.astro';
+import Price from '../components/aud/Price.astro';
+import Help from '../components/aud/Help.astro';
+import Before from '../components/Before.astro';
+import AudienceClose from '../components/aud/AudienceClose.astro';
+import Footer from '../components/Footer.astro';
+import WebBookings, { MonthColumn, PhoneBookings } from '../components/app/Bookings';
+import { BalanceWithMember, Waterfall } from '../components/app/Money';
+import { LINKS, MANAGERS as P } from '../data/site';
+---
+<Base title={P.meta.title} description={P.meta.description} path={LINKS.managers} og="/og-managers.png">
+  <AudienceHero page="managers" hero={P.hero}>
+    <div class="ah-fit ah-fit-web"><WebBookings /></div>
+    <div class="ah-fit ah-fit-phone ah-only-phone"><PhoneBookings /></div>
+  </AudienceHero>
+
+  <main>
+    <Changes data={P.changes} shots={3}>
+      <div slot="shot-0" class="ax-piece ax-month"><MonthColumn /></div>
+      <div slot="shot-1" class="ch-w-wf"><Waterfall /></div>
+      <div slot="shot-2" class="ch-w-bal"><BalanceWithMember /></div>
+    </Changes>
+    <Invited data={P.invited} />
+    <Steps id="ny" data={P.notYet} />
+    <Quotes roles={P.quotes} />
+    <Price data={P.price} />
+    <Help data={P.help} />
+    <Before data={P.before} />
+    <AudienceClose page="managers" data={P.close} />
+  </main>
+
+  <Footer apps={false} />
+</Base>

@@ -1,34 +1,21 @@
 ---
-/* The app band and footer: one dark closing block. */
+/* The footer, on every page, with the app band above it where the page has
+   none of its own in its body (the band is AppBand.astro). */
 import { BeckstageWordmark } from './icons';
-import { APPS, FOOTER, LEGAL_NAV, LINKS, NAV } from '../data/site';
+import AppBand from './AppBand.astro';
+import { APPS, FOOTER } from '../data/site';
 
 interface Props {
   /** The legal page being shown, if any: its footer link reads as current. */
   current?: 'privacy' | 'terms';
+  /** The app band over the footer. Off on pages that don't carry it, or that
+   *  carry it in their body (/crew). */
+  apps?: boolean;
 }
-const { current } = Astro.props;
-// The band only exists once both apps are public.
-const stores = LINKS.appStore && LINKS.googlePlay
-  ? [
-    { href: LINKS.appStore, src: '/badges/app-store-badge.svg', alt: 'Download on the App Store' },
-    { href: LINKS.googlePlay, src: '/badges/google-play-badge.png', alt: 'Get it on Google Play' },
-  ]
-  : null;
+const { current, apps = true } = Astro.props;
+const year = new Date().getFullYear();
 ---
-{stores && (
-  <section class="app-band">
-    <div class="bk-wrap app-band-inner">
-      <div class="app-band-copy">
-        <div class="app-band-label">{APPS.label}</div>
-        <h3>{APPS.line}</h3>
-      </div>
-      <div class="app-band-badges">
-        {stores.map((s) => <a class="store-badge-img" href={s.href}><img src={s.src} alt={s.alt} height="48" /></a>)}
-      </div>
-    </div>
-  </section>
-)}
+{apps && <AppBand />}
 
 <footer class="bk-footer">
   <div class="bk-wrap">
@@ -37,18 +24,17 @@ const stores = LINKS.appStore && LINKS.googlePlay
         <BeckstageWordmark height={24} color="#ff9e2c" />
         <p>{FOOTER.blurb}</p>
       </div>
-      <div class="footer-col">
-        <h4>Beckstage</h4>
-        {NAV.map((l) => <a href={l.href}>{l.label}</a>)}
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        {LEGAL_NAV.map((l) => <a href={l.href} aria-current={current === l.slug ? 'page' : undefined}>{l.label}</a>)}
-      </div>
+      {FOOTER.cols.map((c) => (
+        <div class="footer-col">
+          <h3>{c.title}</h3>
+          {c.links.map((l) => (
+            <a href={l.href} aria-current={l.slug && current === l.slug ? 'page' : undefined}
+              target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label}</a>
+          ))}
+        </div>
+      ))}
     </div>
-    {stores && <p class="footer-legal">{APPS.legal}</p>}
-    <div class="footer-bottom">
-      <span>{FOOTER.copyright}</span>
-    </div>
+    <p class="footer-legal">{APPS.legal}</p>
+    <div class="footer-bottom"><span>{FOOTER.copyright(year)}</span></div>
   </div>
 </footer>

@@ -1,0 +1,29 @@
+---
+/* 1 · An audience page's top, on the home's lit band: the label, the title,
+   the sentence, then the account button and `No card.` (or, on /crew, how to
+   answer, as plain text) and the link. The picture comes after, in the slot,
+   on the same dark. */
+import Nav from '../Nav.astro';
+import AccountButton from './AccountButton.astro';
+import { Icon } from '../icons';
+
+interface Props {
+  page: 'managers' | 'artists' | 'crew';
+  hero: { label: string; h1: string; sub: string; href?: string; answer?: string; link?: { label: string; href: string } };
+}
+const { page, hero } = Astro.props;
+---
+<header class="hv2 hx ah">
+  <Nav bar="hero" current={page} />
+  <div class="bk-wrap hx-copy ah-copy">
+    <p class="ah-label">{hero.label}</p>
+    <h1 class="bk-h1">{hero.h1}</h1>
+    <p class="hv2-sub">{hero.sub}</p>
+    {hero.href ? <AccountButton href={hero.href} event={`${page}+hero`} /> : null}
+    {hero.answer ? <p class="ah-answer">{hero.answer}</p> : null}
+    {hero.link ? <a class="bk-more is-dark ah-link" href={hero.link.href}>{hero.link.label}<Icon name="arrow" size={16} /></a> : null}
+  </div>
+</header>
+<section class={`ah-shot ah-shot-${page}`} aria-hidden="true">
+  <div class="bk-wrap ah-shot-inner"><slot /></div>
+</section>

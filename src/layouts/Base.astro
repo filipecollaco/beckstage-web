@@ -14,11 +14,13 @@ interface Props {
   description?: string;
   /** Path of this page, for the canonical and og:url. */
   path?: string;
+  /** The page's share image (1200 × 630); the home's by default. */
+  og?: string;
 }
-const { title, description, path = '/' } = Astro.props;
+const { title, description, path = '/', og = '/og.png' } = Astro.props;
 const site = Astro.site ?? new URL('https://beckstage.music');
 const canonical = new URL(path, site).href;
-const ogImage = new URL('/og.png', site).href;
+const ogImage = new URL(og, site).href;
 ---
 <!doctype html>
 <html lang="en">

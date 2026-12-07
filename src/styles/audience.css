@@ -1,0 +1,224 @@
+/* ===========================================================================
+   The three audience pages (/managers-and-agents, /artists, /crew). They use
+   the home's pieces as they are (home.css) and its bands: dark top and close,
+   a light middle with its rhythm. Only what the home has no piece for is here.
+   home.css and this file load before site.css, so equal specificity loses to
+   site.css: rules that meet one of its selectors carry a parent.
+   =========================================================================== */
+
+/* ---- 1 · the top ----------------------------------------------------------- */
+.ah .ah-label { font-family: var(--body); font-weight: 600; font-size: 13px; line-height: 1.4; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,249,243,0.66); }
+.hx.ah .bk-h1 { margin-top: 16px; max-width: 920px; font-size: 72px; line-height: 1.02; }
+.ah .ab { margin-top: 36px; }
+.ah .ah-answer { margin-top: 24px; font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.35; letter-spacing: -0.01em; color: var(--spotlightFg); text-wrap: pretty; }
+.ah .ah-link { margin-top: 26px; }
+
+/* The account button and the line that always goes with it. */
+.ab { display: flex; flex-direction: column; align-items: flex-start; width: max-content; max-width: 100%; }
+.ab-note { margin-top: 10px; font-size: 14px; line-height: 1.4; color: rgba(255,249,243,0.62); }
+.bk-btn.ab-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+/* The picture under the top, on the same dark. */
+.ah-shot { position: relative; background: var(--spotlight); padding: 8px 0 96px; margin-top: -1px; overflow: hidden; }
+.ah-shot-inner { display: flex; justify-content: center; }
+.ah-fit-web { zoom: 0.82; }
+.ah-fit-phone { zoom: 0.8; }
+.ah-only-phone { display: none; }
+@media (max-width: 760px) { .ah-only-phone { display: block; } }
+@media (max-width: 1179px) { .ah-fit-web { zoom: 0.7; } }
+@media (max-width: 1023px) { .ah-fit-web { zoom: 0.54; } }
+
+@media (max-width: 1100px) {
+  .hx.ah .bk-h1 { font-size: 60px; }
+}
+
+/* ---- What changes ------------------------------------------------------------ */
+.ch-section { background: var(--bg); padding: 128px 0; }
+.ch-section .ch-label { color: var(--textMuted); margin-bottom: 24px; }
+.ch-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; padding: 40px 0; border-top: 1px solid var(--border); }
+.ch-title { font-family: var(--display); font-weight: 600; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); text-wrap: balance; }
+.ch-line { margin-top: 14px; max-width: 470px; font-size: 18px; line-height: 1.55; color: var(--textBody); text-wrap: pretty; }
+.ch-shot { display: flex; justify-content: center; align-items: center; padding: 48px 40px; border-radius: 24px; background: var(--surfaceAlt); border: 1px solid var(--border); }
+.ch-w-wf { width: 100%; max-width: 480px; }
+.ch-w-bal { width: 100%; max-width: 360px; }
+.ch-grid { display: grid; gap: 40px 48px; border-top: 1px solid var(--border); padding-top: 40px; }
+.ch-grid.ch-n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ch-grid.ch-n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ch-grid .ch-title { font-size: 26px; line-height: 1.2; }
+.ch-grid .ch-line { font-size: 17px; }
+@media (max-width: 1100px) {
+  .ch-row { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .ch-shot { justify-content: center; }
+  .ch-grid.ch-n3 { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 640px; }
+}
+
+/* ---- Everyone you invite joins free: one line, no number ------------------------ */
+main .iv-section { background: var(--surfaceAlt); border-top: 1px solid var(--border); }
+.iv-line { font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1.4; letter-spacing: -0.01em; color: var(--text); text-wrap: pretty; }
+.iv-body.is-plain .iv-links { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 24px; }
+.iv-body.is-plain .bk-more { margin: 0; }
+
+/* ---- Numbered steps -------------------------------------------------------------- */
+.st-section { background: var(--bg); padding: 128px 0; }
+.st-section.is-alt { background: var(--surfaceAlt); border-top: 1px solid var(--border); }
+.st-h2 { font-size: 52px; line-height: 1.05; letter-spacing: -0.025em; max-width: 760px; text-wrap: balance; }
+.st-steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.st-steps li { display: flex; flex-direction: column; gap: 18px; padding-top: 24px; border-top: 1px solid var(--border); }
+.st-steps h3 { font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: var(--text); }
+.st-steps p { margin-top: 6px; font-size: 16.5px; line-height: 1.55; color: var(--textBody); text-wrap: pretty; }
+/* With a picture: the steps run down beside it. */
+.st-grid.has-shot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 80px; align-items: center; }
+.st-grid.has-shot .st-steps { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 44px; }
+.st-grid.has-shot .st-steps li { flex-direction: row; gap: 18px; padding: 22px 0; }
+.st-grid.has-shot .st-steps li:last-child { border-bottom: 1px solid var(--border); }
+.st-shot { display: flex; justify-content: center; }
+.st-phone { zoom: 0.8; }
+@media (max-width: 1100px) {
+  .st-steps { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 640px; }
+  .st-steps li { flex-direction: row; padding: 22px 0; }
+  .st-grid.has-shot { gap: 48px; }
+}
+@media (max-width: 900px) {
+  .st-grid.has-shot { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- A short block: title, lines, link --------------------------------------------- */
+.ln-section { background: var(--bg); padding: 112px 0; }
+.ln-section.is-alt { background: var(--surfaceAlt); border-top: 1px solid var(--border); }
+.ln-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; align-items: start; }
+.ln-h2 { font-size: 44px; line-height: 1.08; letter-spacing: -0.022em; text-wrap: balance; }
+.ln-body p { font-size: 19px; line-height: 1.55; color: var(--textBody); text-wrap: pretty; }
+.ln-body p + p { margin-top: 14px; }
+.ln-body .bk-more { margin-top: 24px; }
+
+/* ---- The price ------------------------------------------------------------------------ */
+.pr-section { background: var(--bg); border-top: 1px solid var(--border); padding: 112px 0; }
+.pr-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; align-items: start; }
+.pr-h2 { font-size: 44px; line-height: 1.08; letter-spacing: -0.022em; text-wrap: balance; }
+.pr-lines { list-style: none; margin: 0; padding: 0; }
+.pr-lines li { padding: 16px 0; border-top: 1px solid var(--border); font-size: 18px; line-height: 1.5; color: var(--textBody); text-wrap: pretty; }
+.pr-lines li:first-child { padding-top: 4px; border-top: 0; }
+.pr-body .bk-more { margin-top: 20px; }
+
+/* ---- Help --------------------------------------------------------------------------------- */
+.hp-section { background: var(--bg); border-top: 1px solid var(--border); padding: 64px 0; }
+.hp-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.hp-h2 { font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); text-wrap: balance; }
+.bk-btn.hp-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+/* ---- /crew · what you get ----------------------------------------------------------------- */
+.gt-section { background: var(--surfaceAlt); border-top: 1px solid var(--border); padding: 128px 0; }
+.gt-h2 { font-size: 44px; line-height: 1.08; letter-spacing: -0.022em; max-width: 860px; text-wrap: balance; }
+.gt-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; margin-top: 56px; }
+.gt-list { list-style: none; margin: 0; padding: 0; }
+.gt-list li { padding: 22px 0; border-top: 1px solid var(--border); }
+.gt-list li:first-child { padding-top: 4px; border-top: 0; }
+.gt-list h3 { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; color: var(--text); text-wrap: pretty; }
+.gt-list p { margin-top: 6px; font-size: 16.5px; line-height: 1.55; color: var(--textBody); text-wrap: pretty; }
+.gt-shots { position: relative; min-height: 660px; }
+.gt-phone { position: absolute; left: 0; top: 0; zoom: 0.8; }
+.gt-bal { position: absolute; right: 0; bottom: 0; width: 330px; z-index: 1; }
+@media (max-width: 1100px) {
+  .gt-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .gt-shots { max-width: 640px; }
+}
+
+/* ---- /artists · the money (the home's dark band) --------------------------------------------- */
+.am-shot { display: flex; justify-content: center; }
+.am-shot .ax-piece { width: 100%; max-width: 500px; }
+
+/* ---- /crew · your other artists ------------------------------------------------------------------ */
+.ot-section { background: var(--bg); border-top: 1px solid var(--border); padding: 96px 0; }
+.ot-inner { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+.ot-h2 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.ot-line { margin-top: 14px; max-width: 600px; font-size: 18px; line-height: 1.55; color: var(--textBody); text-wrap: pretty; }
+.ot-action { flex: none; }
+.bk-btn.ot-btn { min-width: 168px; justify-content: center; }
+.bk-btn.ot-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.ot-ic-done { display: none !important; }
+.ot-btn.is-done { color: var(--success); border-color: var(--success); }
+.ot-btn.is-done .ot-ic-copy { display: none !important; }
+.ot-btn.is-done .ot-ic-done { display: block !important; }
+.ot-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- the close ---------------------------------------------------------------------------------------- */
+.ac-line { margin-top: 18px; max-width: 620px; font-size: 19px; line-height: 1.55; color: rgba(255,249,243,0.76); text-wrap: pretty; }
+.ac-section .ab { align-items: center; margin-top: 40px; }
+.ac-section .hc-inner > .bk-more { margin-top: 28px; }
+
+/* ---- phone ---------------------------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .hx.ah .bk-h1 { margin-top: 12px; font-size: 42px; line-height: 1.04; }
+  .ah .ah-label { font-size: 12px; }
+  .ah .ab { margin-top: 26px; }
+  .ah .ah-answer { margin-top: 18px; font-size: 18px; }
+  .ah .ah-link { margin-top: 20px; }
+  .ah-shot { padding: 0 0 56px; }
+  /* On a phone the web page gives way to the same list as the app draws it on a phone. */
+  .ah-fit-web { display: none; }
+  .ah-fit-phone { zoom: 0.84; }
+  /* The email at its own phone layout (layout.html, max-width 480). */
+  .ah-fit-email { width: 100%; }
+  .ah-fit-email .ax-em { width: 100%; padding: 20px 0 28px; }
+  .ah-fit-email .ax-em-logo { margin-left: 24px; }
+  .ah-fit-email .ax-em-card { margin: 0 12px; padding: 20px 24px 24px; }
+  .ah-fit-email .ax-em-heading h3 { font-size: 22px; line-height: 29px; }
+  .ah-fit-email .ax-em-foot { padding: 18px 24px 0; }
+  .ah-fit-email .ax-em-row span { width: 64px; }
+
+  .ch-section, .st-section, .gt-section { padding: 64px 0; }
+  .ln-section, .pr-section { padding: 56px 0; }
+  .ot-section { padding: 56px 0; }
+  .ch-row { padding: 32px 0; gap: 24px; }
+  .ch-title { font-size: 26px; }
+  .ch-grid .ch-title { font-size: 22px; }
+  .ch-line, .ch-grid .ch-line { font-size: 16px; }
+  .ch-shot { padding: 20px 14px; border-radius: 18px; }
+  .ch-shot .ax-month { zoom: 0.82; }
+  /* The worksheet at the app's own phone size (WaterfallSummary, mobile). */
+  .ch-shot .ax-piece { padding: 12px; }
+  .ch-shot .ax-wrow { gap: 10px; padding: 10px 14px; }
+  .ch-shot .ax-wrow-label { font-size: 13px; }
+  .ch-shot .ax-wrow .ax-cell { font-size: 15px !important; }
+  .ch-shot .ax-wrow .ax-cell i { font-size: 13px !important; }
+  .ch-shot .ax-wrow.is-accent .ax-cell { font-size: 19px !important; }
+  .ch-shot .ax-wrow.is-accent .ax-cell i { font-size: 17px !important; }
+  .ch-shot .ax-wrow.is-split .ax-cell { font-size: 13px !important; }
+  .ch-shot .ax-wrow.is-split .ax-cell i { font-size: 11px !important; }
+  .ch-shot .ax-wrow.is-split .ax-av { width: 24px !important; height: 24px !important; font-size: 8.6px !important; }
+  .ch-shot .ax-wf-caption { padding: 8px 14px; font-size: 9.5px; }
+  .ch-grid.ch-n2 { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .iv-line { font-size: 19px; }
+  .st-h2, .ln-h2, .pr-h2, .gt-h2, .ot-h2 { font-size: 32px; }
+  .st-steps { margin-top: 32px; }
+  .st-steps li { gap: 14px; padding: 18px 0; }
+  .st-steps h3 { font-size: 18px; }
+  .st-steps p { font-size: 15.5px; }
+  .st-phone { zoom: 0.84; }
+  .ln-grid, .pr-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .ln-body p, .pr-lines li { font-size: 16px; }
+  .hp-section { padding: 44px 0; }
+  .hp-inner { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .hp-h2 { font-size: 22px; }
+  .gt-grid { margin-top: 32px; }
+  .gt-list h3 { font-size: 18px; }
+  .gt-list p { font-size: 15.5px; }
+  .gt-shots { min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .gt-phone, .gt-bal { position: static; }
+  .gt-phone { zoom: 0.84; }
+  .gt-bal { width: 100%; max-width: 360px; }
+  .ot-inner { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .ot-line { font-size: 16px; }
+  .ac-line { font-size: 16px; text-align: center; }
+}
+
+/* A short phone (375 × 553): the label, the title, the sentence, the button
+   and `No card.` (on /crew, both sentences) end on the first screen. */
+@media (max-width: 760px) and (max-height: 640px) {
+  .hx.ah .bk-h1 { margin-top: 8px; font-size: 32px; }
+  .ah .ah-label { font-size: 11.5px; }
+  .ah .ab { margin-top: 16px; }
+  .ah .ab-btn { padding: 12px 24px; font-size: 15px; }
+  .ah .ab-note { margin-top: 6px; font-size: 13px; }
+  .ah .ah-answer { margin-top: 12px; font-size: 16px; }
+}

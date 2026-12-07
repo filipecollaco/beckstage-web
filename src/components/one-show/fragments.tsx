@@ -71,7 +71,7 @@ const Pdf = () => <span className="osf-pdf">PDF</span>;
 /* ---- 1 · When the show is booked: the invites, accepted one by one --------
    The THE OFFER card of the crew invite review (app/booking-invite), and
    ProfitSplitCard for the member of the artist, who sees Artist earnings
-   alone: the booking's total fee is left out, so it can't be read as the
+   alone, with no note under it (as the app is now): the booking's total fee is left out, so it can't be read as the
    musician's own. The avatar and the Accepted mark are the site's. */
 
 const INVITE_STEPS = [700, 500, 1600, 500] as const; // arrives · Accept invite is pressed · accepted · leaves
@@ -106,10 +106,7 @@ function Invites({ still, paused }: Play) {
             ) : (
               <div className="osf-earnings">
                 <span className="osf-earnings-tile"><Glyph d={mdiHandshakeOutline} size={18} /></span>
-                <div>
-                  <div className="osf-earnings-title">{f.earnings.title}</div>
-                  <div className="osf-earnings-note">{f.earnings.note}</div>
-                </div>
+                <div className="osf-earnings-title">{f.earnings.title}</div>
               </div>
             )}
           </div>

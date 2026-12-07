@@ -1,35 +1,52 @@
 ---
+/* The navigation of every page. Left: the wordmark, How it works, Who it's
+   for (opens its three pages), Pricing. Right: Got an invite?, Log in, Create
+   free account. Below 981px the links go into the menu and the button stays;
+   on a phone the menu holds everything. */
 import { BeckstageWordmark, Icon } from './icons';
-import { LINKS, NAV } from '../data/site';
+import { AUDIENCES, NAV } from '../data/site';
 
 interface Props {
   /** `hero`: lies over the home's hero and becomes a fixed bar once the hero
    *  has scrolled out. `fixed`: a fixed bar from the top (a page with no
    *  hero). Omitted: in the flow of its dark header, as on the legal pages. */
   bar?: 'hero' | 'fixed';
+  /** The audience page being shown, if any: its link reads as current. */
+  current?: 'managers' | 'artists' | 'crew';
 }
-const { bar } = Astro.props;
+const { bar, current } = Astro.props;
 ---
 <nav class:list={['bk-nav', bar === 'hero' && 'bk-nav-hero', bar === 'fixed' && 'is-bar']} data-bar={bar} aria-label="Main">
   <div class="bk-wrap bk-nav-inner">
-    <a href="/" class="bk-nav-brand"><BeckstageWordmark height={24} color="#ff9e2c" /></a>
+    <a href="/" class="bk-nav-brand" aria-label="Beckstage"><BeckstageWordmark height={24} color="#ff9e2c" /></a>
     <div class="bk-nav-links">
-      {NAV.map((l) => <a class="bk-nav-link" href={l.href}>{l.label}</a>)}
+      <a class="bk-nav-link" href={NAV.howItWorks.href}>{NAV.howItWorks.label}</a>
+      <div class="bk-dd">
+        <button class="bk-nav-link bk-dd-btn" type="button" aria-expanded="false" aria-controls="bk-dd-who">
+          {NAV.whoFor.label}<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <div class="bk-dd-menu" id="bk-dd-who" hidden>
+          {AUDIENCES.map((a) => <a class="bk-dd-link" href={a.href} aria-current={current === a.id ? 'page' : undefined}>{a.label}</a>)}
+        </div>
+      </div>
+      <a class="bk-nav-link" href={NAV.pricing.href}>{NAV.pricing.label}</a>
     </div>
     <div class="bk-nav-actions">
-      <a class="bk-nav-ig" href={LINKS.instagram} target="_blank" rel="noopener" aria-label="Beckstage on Instagram"><Icon name="instagram" size={20} /></a>
-      <a class="bk-login" href={LINKS.login}>Log in</a>
-      <a class="bk-btn bk-btn-onDark" href={LINKS.signup}>Create free account</a>
+      <a class="bk-nav-link bk-nav-invite" href={NAV.invite.href}>{NAV.invite.label}</a>
+      <a class="bk-login" href={NAV.login.href}>{NAV.login.label}</a>
+      <a class="bk-btn bk-btn-onDark plausible-event-name=Signup+nav" href={NAV.signup.href}>{NAV.signup.label}</a>
       <button class="bk-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="bk-menu"><span></span><span></span><span></span></button>
     </div>
   </div>
-  <!-- Mobile menu. Not in the design (the burger was left undesigned); kept to
-       the nav's own vocabulary: the same links, Log in and the same button. -->
   <div class="bk-menu" id="bk-menu" hidden>
     <div class="bk-wrap">
-      {NAV.map((l) => <a class="bk-menu-link" href={l.href}>{l.label}</a>)}
-      <a class="bk-menu-link" href={LINKS.login}>Log in</a>
-      <a class="bk-btn bk-btn-lg bk-btn-onDark bk-menu-cta" href={LINKS.signup}>Create your free account<Icon name="arrow" size={18} color="#fff" /></a>
+      <a class="bk-menu-link" href={NAV.howItWorks.href}>{NAV.howItWorks.label}</a>
+      <p class="bk-menu-group">{NAV.whoFor.label}</p>
+      {AUDIENCES.map((a) => <a class="bk-menu-link is-sub" href={a.href} aria-current={current === a.id ? 'page' : undefined}>{a.label}</a>)}
+      <a class="bk-menu-link" href={NAV.pricing.href}>{NAV.pricing.label}</a>
+      <a class="bk-menu-link" href={NAV.invite.href}>{NAV.invite.label}</a>
+      <a class="bk-menu-link" href={NAV.login.href}>{NAV.login.label}</a>
+      <a class="bk-btn bk-btn-lg bk-btn-onDark bk-menu-cta plausible-event-name=Signup+menu" href={NAV.signup.href}>{NAV.signup.label}<Icon name="arrow" size={18} color="#fff" /></a>
     </div>
   </div>
 </nav>
@@ -51,8 +68,31 @@ const { bar } = Astro.props;
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !menu.hidden) { set(false); burger.focus(); }
     });
-    matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+    matchMedia('(min-width: 981px)').addEventListener('change', (e) => { if (e.matches) set(false); });
   }
+
+  // Who it's for: opens on a click (and on hover where there is one); Escape,
+  // a click outside or focus leaving it closes it.
+  const dd = nav?.querySelector<HTMLElement>('.bk-dd');
+  const ddBtn = dd?.querySelector<HTMLButtonElement>('.bk-dd-btn');
+  const ddMenu = dd?.querySelector<HTMLElement>('.bk-dd-menu');
+  if (dd && ddBtn && ddMenu) {
+    const open = (on: boolean) => {
+      ddMenu.hidden = !on;
+      ddBtn.setAttribute('aria-expanded', String(on));
+      dd.classList.toggle('is-open', on);
+    };
+    const hover = matchMedia('(hover: hover)');
+    // A mouse on a hover device has opened it already: its click keeps it open.
+    ddBtn.addEventListener('click', (e) => open(e.detail > 0 && hover.matches ? true : ddBtn.getAttribute('aria-expanded') !== 'true'));
+    let leave = 0;
+    dd.addEventListener('pointerenter', (e) => { if (hover.matches && e.pointerType === 'mouse') { clearTimeout(leave); open(true); } });
+    dd.addEventListener('pointerleave', (e) => { if (hover.matches && e.pointerType === 'mouse') leave = window.setTimeout(() => open(false), 160); });
+    dd.addEventListener('focusout', (e) => { if (!dd.contains(e.relatedTarget as Node)) open(false); });
+    document.addEventListener('click', (e) => { if (!dd.contains(e.target as Node)) open(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ddMenu.hidden) { open(false); ddBtn.focus(); } });
+  }
+
   // On the home, the nav becomes the fixed bar once the hero has scrolled out under it.
   const hero = nav?.closest('header');
   if (nav && hero && nav.dataset.bar === 'hero') {

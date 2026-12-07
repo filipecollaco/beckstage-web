@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { ONE_SHOW } from '../../data/site';
+import { Icon } from '../icons';
 import { Fragment } from './fragments';
 
 const PHONE = '(max-width: 760px)';
@@ -113,8 +114,9 @@ export default function OneShow() {
   };
 
   return (
-    <section className="os-root" ref={root} aria-label={ONE_SHOW.label}>
+    <section className="os-root" ref={root} aria-labelledby="os-eyebrow">
       <div className="bk-wrap os-grid">
+        <p className="bk-eyebrow os-eyebrow" id="os-eyebrow">{ONE_SHOW.label}</p>
         <p className="os-intro">{ONE_SHOW.intro[0]} <em>{ONE_SHOW.intro[1]}</em> {ONE_SHOW.intro[2]}</p>
         <ol className="os-list" ref={list}>
           {moments.map((m, i) => {
@@ -151,6 +153,7 @@ export default function OneShow() {
             );
           })}
         </ol>
+        <a className="bk-more is-dark os-more" href={ONE_SHOW.link.href}>{ONE_SHOW.link.label}<Icon name="arrow" size={16} /></a>
         <div className="os-stage" aria-hidden="true">
           {!phone && shown != null ? (
             <div className="os-frag" key={moments[shown].id + run}>

@@ -1,0 +1,31 @@
+---
+/* The sign-up's first question, answered on the page: the question, the two
+   doors in the sign-up's order (neither leads), each a single link to the
+   account step of its path, and the line that always goes with them. In the
+   hero and in the close. Descriptions are always in view. */
+import { mdiAccountMusicOutline, mdiDomain } from '@mdi/js';
+import { START } from '../data/site';
+import { Icon } from './icons';
+
+interface Props {
+  /** Unique per page: labels the group by its question. */
+  id: string;
+  /** Where on the page, for the click events. */
+  place: 'hero' | 'close';
+}
+const { id, place } = Astro.props;
+const ICON = { artist: mdiAccountMusicOutline, representation: mdiDomain } as const;
+---
+<div class="sd" role="group" aria-labelledby={`${id}-q`}>
+  <p class="sd-q" id={`${id}-q`}>{START.question}</p>
+  <div class="sd-doors">
+    {START.doors.map((d) => (
+      <a class:list={['sd-door', `plausible-event-name=Signup+${place}+${d.id}`]} href={d.href}>
+        <span class="sd-tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d={ICON[d.id]} /></svg></span>
+        <span class="sd-text"><span class="sd-name">{d.name}</span><span class="sd-desc">{d.desc}</span></span>
+        <span class="sd-go" aria-hidden="true"><Icon name="arrow" size={18} /></span>
+      </a>
+    ))}
+  </div>
+  <p class="sd-free">{START.free}</p>
+</div>

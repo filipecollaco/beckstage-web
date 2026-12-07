@@ -1,0 +1,20 @@
+---
+/* 4 · The money. The record line says Beckstage makes no payments: it is
+   always in view, set apart from the three above it. The pictures are the
+   show's closed books and one pair of the Balance (src/components/app/Money). */
+import { MONEY } from '../data/site';
+import { Accounts, Balance } from './app/Money';
+---
+<section class="mn-section" aria-labelledby="mn-h2">
+  <div class="bk-wrap mn-grid">
+    <div class="mn-copy">
+      <h2 class="bk-h2" id="mn-h2">{MONEY.h2}</h2>
+      <ul class="mn-lines">{MONEY.lines.map((l) => <li>{l}</li>)}</ul>
+      <p class="mn-record">{MONEY.record}</p>
+    </div>
+    <div class="mn-shots" aria-hidden="true">
+      <div class="mn-shot mn-shot-acc"><Accounts /></div>
+      <div class="mn-shot mn-shot-bal"><Balance /></div>
+    </div>
+  </div>
+</section>

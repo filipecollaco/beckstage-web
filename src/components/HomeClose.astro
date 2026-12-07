@@ -1,0 +1,14 @@
+---
+/* 9 · The home's close: the next show, the doors again as in the hero, and
+   the way in for someone who was invited. */
+import { HOME_CLOSE } from '../data/site';
+import StartDoors from './StartDoors.astro';
+import { Icon } from './icons';
+---
+<section class="hc-section" aria-labelledby="hc-h2">
+  <div class="bk-wrap hc-inner">
+    <h2 class="hc-h2" id="hc-h2">{HOME_CLOSE.h2}</h2>
+    <StartDoors id="close-start" place="close" />
+    <a class="bk-more is-dark" href={HOME_CLOSE.invite.href}>{HOME_CLOSE.invite.label}<Icon name="arrow" size={16} /></a>
+  </div>
+</section>

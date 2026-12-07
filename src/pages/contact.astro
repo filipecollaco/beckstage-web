@@ -1,0 +1,40 @@
+---
+/* /contact: the email, and beside it the offer of help as a question and its
+   answer; under them, the two links. No form. */
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import '../styles/audience.css';
+import '../styles/pages.css';
+
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { Icon } from '../components/icons';
+import { CONTACT as P, LINKS } from '../data/site';
+---
+<Base title={P.meta.title} description={P.meta.description} path={LINKS.contact} og="/og-contact.png">
+  <header class="hv2 rd-top">
+    <Nav bar="hero" />
+    <div class="bk-wrap rd-top-copy ct-top">
+      <div class="ct-main">
+        <h1 class="bk-h1">{P.h1}</h1>
+        <a class="bk-btn bk-btn-lg bk-btn-onDark rd-btn" href={P.button.href}>{P.button.label}</a>
+      </div>
+      <dl class="ct-qa">
+        <dt>{P.help.q}</dt>
+        <dd>{P.help.a}</dd>
+      </dl>
+    </div>
+  </header>
+
+  <main class="rd-main">
+    <div class="bk-wrap">
+      <nav class="ct-links" aria-label="Links">
+        {P.links.map((l) => (
+          <a class="bk-more" href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label}<Icon name="arrow" size={16} /></a>
+        ))}
+      </nav>
+    </div>
+  </main>
+
+  <Footer />
+</Base>

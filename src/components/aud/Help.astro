@@ -1,0 +1,13 @@
+---
+/* Help: the offer, and the email as a button. */
+interface Props {
+  data: { h2: string; button: { label: string; href: string } };
+}
+const { data } = Astro.props;
+---
+<section class="hp-section" aria-labelledby="hp-h2">
+  <div class="bk-wrap hp-inner">
+    <h2 class="hp-h2" id="hp-h2">{data.h2}</h2>
+    <a class="bk-btn bk-btn-ghost hp-btn" href={data.button.href}>{data.button.label}</a>
+  </div>
+</section>

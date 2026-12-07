@@ -1,0 +1,28 @@
+---
+/* 3 · Everyone you invite joins free. The three lines are the path an
+   invitee walks: the email, the yes in a browser, the roadbook after. */
+import { INVITED } from '../data/site';
+import { Icon } from './icons';
+
+interface Props {
+  /** The audience pages' version of the block; the home's by default. */
+  data?: { h2: string; lines: string[]; links?: { label: string; href: string }[] };
+}
+const d = Astro.props.data ?? { h2: INVITED.h2, lines: INVITED.lines, links: [INVITED.link] };
+const numbered = d.lines.length > 1;
+---
+<section class="iv-section" aria-labelledby="iv-h2">
+  <div class="bk-wrap iv-grid">
+    <h2 class="bk-h2 iv-h2" id="iv-h2">{d.h2}</h2>
+    <div class:list={['iv-body', { 'is-plain': !numbered }]}>
+      {numbered ? (
+        <ol class="iv-steps">
+          {d.lines.map((l, i) => <li><span class="iv-n" aria-hidden="true">{i + 1}</span><p>{l}</p></li>)}
+        </ol>
+      ) : d.lines.map((l) => <p class="iv-line">{l}</p>)}
+      {d.links && d.links.length > 0 ? (
+        <div class="iv-links">{d.links.map((l) => <a class="bk-more" href={l.href}>{l.label}<Icon name="arrow" size={16} /></a>)}</div>
+      ) : null}
+    </div>
+  </div>
+</section>
