@@ -130,7 +130,8 @@ function Invites({ still, paused }: Play) {
    Location, Notes and Attachments. Only Load-in opens. */
 
 const DAY_STEPS = [1200, 600, 4800, 800] as const; // closed · Load-in lights up · open · closing
-const KIND_COLOR: Record<string, string> = { event: '#9c4a17', travel: '#2563a8' };
+/* The app's type colours (constants/itineraryTypes), as in src/components/app/show.ts. */
+const KIND_COLOR: Record<string, string> = { event: '#9c4a17', travel: '#2563a8', housing: '#1f7a6f', meal: '#7d4ea3' };
 
 function Day({ still, paused }: Play) {
   const f = FRAGMENTS.day;

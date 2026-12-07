@@ -115,7 +115,9 @@ export type MomentId = (typeof ONE_SHOW.moments)[number]['id'];
    every picture: listed in the handoff. The address is invented too: there
    is no Auroraufer in Berlin. It is also in the day sheet and the accounts
    PDF (public/files) and in public/img/day-sheet-p1.jpg, so changing it means
-   making those again. Amounts add up: 6,000 − 750 = 5,250;
+   making those again. So is the hotel on the itinerary (Hotel Spätlicht,
+   src/components/app/show.ts). The hotel and the dinner are the promoter's:
+   neither is an expense. Amounts add up: 6,000 − 750 = 5,250;
    − 900 commission = 4,350; ÷ 3 members = 1,450. */
 export const SHOW = {
   artist: 'The Sundowners',
@@ -170,18 +172,21 @@ export const FRAGMENTS = {
       { role: 'Musician', icon: 'music', fee: null, avatar: '/avatars/user-4.webp' },
     ],
   },
+  /* The driver's own day: four of the itinerary's six items, one of each
+     type (the soundcheck and the show aren't theirs). Four rows is what the
+     stage holds with Load-in open. The six are in src/components/app/show.ts. */
   day: {
     filters: [{ label: 'All items', n: 6, active: false }, { label: 'Mine', n: 4, active: true }],
     band: { date: 'Sat 12 Sep', tag: 'Day of show' },
     items: [
       { id: 'travel', start: '09:30', end: '12:15', title: 'Travel to Berlin', place: 'Leipzig → Aurora Hall', kind: 'travel',
-        who: ['/avatars/crew-driver.webp', '/avatars/crew-foh.webp', '/avatars/user-4.webp'] },
+        who: ['/avatars/crew-driver.webp', '/avatars/crew-tm.webp', '/avatars/crew-foh.webp', '/avatars/user-4.webp'] },
+      { id: 'checkin', start: '13:00', end: '', title: 'Check in Hotel', place: 'Hotel Spätlicht, Berlin', kind: 'housing',
+        who: ['/avatars/crew-driver.webp', '/avatars/crew-tm.webp', '/avatars/crew-foh.webp', '/avatars/user-4.webp'] },
       { id: 'loadin', start: '15:00', end: '', title: 'Load-in', place: 'Aurora Hall, Berlin', kind: 'event',
-        who: ['/avatars/crew-tm.webp', '/avatars/crew-foh.webp', '/avatars/user-4.webp', '/avatars/crew-driver.webp'] },
-      { id: 'soundcheck', start: '17:00', end: '17:45', title: 'Soundcheck', place: 'Aurora Hall, Berlin', kind: 'event',
-        who: ['/avatars/crew-light.webp', '/avatars/crew-foh.webp', '/avatars/user-4.webp'] },
-      { id: 'show', start: '21:00', end: '22:30', title: 'Show', place: 'Aurora Hall, Berlin', kind: 'event',
-        who: ['/avatars/crew-light.webp', '/avatars/crew-foh.webp', '/avatars/user-4.webp', '/avatars/crew-tm.webp'] },
+        who: ['/avatars/crew-tm.webp', '/avatars/crew-foh.webp', '/avatars/crew-driver.webp'] },
+      { id: 'dinner', start: '19:00', end: '20:00', title: 'Dinner', place: 'Aurora Hall, Berlin', kind: 'meal',
+        who: ['/avatars/user-4.webp', '/avatars/crew-foh.webp', '/avatars/crew-tm.webp', '/avatars/crew-driver.webp'] },
     ],
     /* The one item that opens. */
     open: {
