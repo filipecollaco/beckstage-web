@@ -130,7 +130,8 @@
 .ax-m-tab b { font: 600 11px/16px var(--body); color: #8c7e76; }
 .ax-m-card { margin: 0 16px; background: #fff; border: 1px solid #efe4d8; border-radius: 10px; overflow: hidden; }
 .ax-tabbar { flex-shrink: 0; height: 84px; padding: 6px 8px 24px; background: #211a15; border-top: 1px solid rgba(255,255,255,0.12); display: flex; }
-.ax-tabbar span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font: 500 11px/14px var(--body); color: rgba(255,255,255,0.55); }
+/* The tabs only: the person's avatar is a span too, and must keep its own size. */
+.ax-tabbar > span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font: 500 11px/14px var(--body); color: rgba(255,255,255,0.55); }
 .ax-tabbar span.is-me .ax-av { opacity: 0.6; margin-bottom: 0; }
 
 /* ---- Musician: the invite, a sheet over the app ---- */

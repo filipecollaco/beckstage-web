@@ -99,7 +99,7 @@
 
 /* ---- the picture under the hero: one show, three views -------------------- */
 /* A stage drawn at 1180 × 650 and zoomed to the column: the app's own sizes
-   inside, scaled as one picture. A phone shows the Tour manager alone. */
+   inside, scaled as one picture. A phone shows the Tour manager alone, unlabelled. */
 .hs-show { position: relative; background: var(--spotlight); padding: 8px 0 96px; margin-top: -1px; overflow: hidden; }
 .hs-fit { --z: 1; }
 .hs-stage { position: relative; width: 1180px; height: 540px; zoom: var(--z); }
@@ -127,7 +127,9 @@
   .hs-view { position: static; }
   .hs-view-web, .hs-view-mu { display: none; }
   .hs-view-tm .hs-shot { zoom: 0.84; }
-  .hs-tag { font-size: 11.5px; }
+  /* One view, so no label: there is nothing to tell it from, and on its own
+     it reads as who the product is for. */
+  .hs-tag { display: none; }
   .hs-show .bk-more { margin-top: 24px; }
 }
 
