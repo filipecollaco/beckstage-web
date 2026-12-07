@@ -1,0 +1,35 @@
+---
+/* 7 · Before you start: six questions and their answers, all in view. The
+   address in an answer is a link; an answer's `link` sits under it. */
+import { BEFORE, LINKS } from '../data/site';
+import { Icon } from './icons';
+
+interface Props {
+  /** The audience pages' questions; the home's by default. */
+  data?: { h2: string; items: { q: string; a: string; link?: { label: string; href: string } }[] };
+}
+const d = Astro.props.data ?? BEFORE;
+const split = (a: string) => {
+  const k = a.indexOf(LINKS.email);
+  return k < 0 ? [a] : [a.slice(0, k), LINKS.email, a.slice(k + LINKS.email.length)];
+};
+---
+<section class="bf-section" aria-labelledby="bf-h2">
+  <div class="bk-wrap bf-grid">
+    <h2 class="bk-h2" id="bf-h2">{d.h2}</h2>
+    <dl class="bf-list">
+      {d.items.map((it) => {
+        const [pre, mail, post] = split(it.a);
+        return (
+          <div class="bf-item">
+            <dt>{it.q}</dt>
+            <dd>
+              <p>{pre}{mail ? <a href={`mailto:${mail}`}>{mail}</a> : null}{post}</p>
+              {it.link ? <a class="bk-more" href={it.link.href}>{it.link.label}<Icon name="arrow" size={16} /></a> : null}
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  </div>
+</section>

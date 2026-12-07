@@ -1,0 +1,68 @@
+---
+/* /app: for whoever has an account, or will, and wants the app on the phone.
+   The stores' badges (a store with no link yet is left out: the page works
+   with one), the QR code on a desktop, three lines with their screens, the
+   tour manager's words, and the way in for someone new. No prices here. */
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import '../styles/audience.css';
+import '../styles/pages.css';
+import '../styles/app-shots.css';
+
+import Nav from '../components/Nav.astro';
+import Quotes from '../components/Quotes.astro';
+import AccountButton from '../components/aud/AccountButton.astro';
+import Footer from '../components/Footer.astro';
+import PhoneItinerary from '../components/app/PhoneItinerary';
+import { PhoneAddExpense, PhoneNotification } from '../components/app/Steps';
+import { APP_PAGE as P, LINKS } from '../data/site';
+
+const stores = [
+  { href: LINKS.appStore, src: '/badges/app-store-badge.svg', alt: 'Download on the App Store', w: 144, id: 'ios' },
+  { href: LINKS.googlePlay, src: '/badges/google-play-badge.png', alt: 'Get it on Google Play', w: 162, id: 'android' },
+].filter((s): s is typeof s & { href: string } => !!s.href);
+---
+<Base title={P.meta.title} description={P.meta.description} path={LINKS.appPage} og="/og-app.png">
+  <header class="hv2 hx pg-top ap-top">
+    <Nav bar="hero" />
+    <div class="bk-wrap hx-copy pg-copy ap-copy">
+      <div class="ap-copy-text">
+        <p class="ah-label">{P.label}</p>
+        <h1 class="bk-h1">{P.h1}</h1>
+        <p class="hv2-sub">{P.sub}</p>
+        <div class="ap-badges">
+          {stores.map((s) => <a class:list={['store-badge-img', `plausible-event-name=Store+${s.id}`]} href={s.href}><img src={s.src} alt={s.alt} height="48" width={s.w} /></a>)}
+        </div>
+      </div>
+      <a class="ap-qr" href={LINKS.appPage} tabindex="-1">
+        <img src="/qr-app.svg" alt="" width="132" height="132" />
+        <span>{P.qr}</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="ap-lines">
+      <div class="bk-wrap">
+        {P.lines.map((l, i) => (
+          <div class:list={['ap-row', { 'is-flip': i % 2 === 1 }]}>
+            <h2 class="ap-line">{l}</h2>
+            <div class="ap-shot" aria-hidden="true">
+              <div class="ap-phone">{i === 0 ? <PhoneItinerary /> : i === 1 ? <PhoneNotification /> : <PhoneAddExpense />}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+    <Quotes roles={P.quote} />
+    <section class="hc-section ac-section" aria-labelledby="ap-new">
+      <div class="bk-wrap hc-inner">
+        <h2 class="hc-h2" id="ap-new">{P.newTo.h2}</h2>
+        <p class="ac-line">{P.newTo.line}</p>
+        <AccountButton href={P.newTo.href} event="app+close" />
+      </div>
+    </section>
+  </main>
+
+  <Footer apps={false} />
+</Base>

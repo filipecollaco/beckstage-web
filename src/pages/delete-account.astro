@@ -1,0 +1,32 @@
+---
+/* /delete-account: how to delete an account, what is removed and what
+   stays. The stores ask for it; it reads with no account and no session. */
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import '../styles/audience.css';
+import '../styles/pages.css';
+
+import ReadTop from '../components/pg/ReadTop.astro';
+import ReadSection from '../components/pg/ReadSection.astro';
+import Footer from '../components/Footer.astro';
+import { DELETE as P, LINKS } from '../data/site';
+---
+<Base title={P.meta.title} description={P.meta.description} path={LINKS.deleteAccount} og="/og-delete-account.png">
+  <ReadTop h1={P.h1} sub={P.maker} />
+
+  <main class="rd-main">
+    <div class="bk-wrap rd-wrap">
+      <ReadSection id="da-how" h2={P.how.h2} lines={P.how.lines} />
+      <section class="rd-section rd-wide" aria-labelledby="da-happens">
+        <h2 class="rd-h2" id="da-happens">{P.happens.h2}</h2>
+        <dl class="da-list">
+          {P.happens.items.map((it) => <div class="da-item"><dt>{it.title}</dt><dd>{it.line}</dd></div>)}
+        </dl>
+      </section>
+      <ReadSection id="da-know" h2={P.know.h2} lines={P.know.lines} />
+      <p class="rd-policy">{P.policy.pre}<a class="pg-mail" href={P.policy.href}>{P.policy.label}</a>{P.policy.post}</p>
+    </div>
+  </main>
+
+  <Footer />
+</Base>

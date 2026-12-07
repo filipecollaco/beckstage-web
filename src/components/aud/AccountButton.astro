@@ -1,0 +1,16 @@
+---
+/* The one account button of an audience page, always with `No card.` under
+   it. It opens the sign-up on the right answer, at the account step. */
+import { CREATE_ACCOUNT, NO_CARD } from '../../data/site';
+
+interface Props {
+  href: string;
+  /** For the click events: the page and where on it. */
+  event: string;
+}
+const { href, event } = Astro.props;
+---
+<div class="ab">
+  <a class:list={['bk-btn bk-btn-lg bk-btn-onDark ab-btn', `plausible-event-name=Signup+${event}`]} href={href}>{CREATE_ACCOUNT}</a>
+  <p class="ab-note">{NO_CARD}</p>
+</div>

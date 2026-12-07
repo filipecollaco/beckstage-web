@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import '../styles/audience.css';
+import '../styles/app-shots.css';
+
+import AudienceHero from '../components/aud/AudienceHero.astro';
+import Steps from '../components/aud/Steps.astro';
+import Gets from '../components/aud/Gets.astro';
+import Lines from '../components/aud/Lines.astro';
+import Quotes from '../components/Quotes.astro';
+import AppBand from '../components/AppBand.astro';
+import Before from '../components/Before.astro';
+import Others from '../components/aud/Others.astro';
+import AudienceClose from '../components/aud/AudienceClose.astro';
+import Footer from '../components/Footer.astro';
+import InviteEmail from '../components/app/InviteEmail';
+import PhoneClaim from '../components/app/PhoneClaim';
+import PhoneItinerary from '../components/app/PhoneItinerary';
+import { BalanceForCrew } from '../components/app/Money';
+import { CREW as P, LINKS } from '../data/site';
+---
+<Base title={P.meta.title} description={P.meta.description} path={LINKS.crew} og="/og-crew.png">
+  <AudienceHero page="crew" hero={P.hero}>
+    <div class="ah-fit ah-fit-email"><InviteEmail /></div>
+  </AudienceHero>
+
+  <main>
+    <Steps id="op" data={P.open}><div class="st-phone"><PhoneClaim /></div></Steps>
+    <Gets data={P.gets}>
+      <div class="gt-phone"><PhoneItinerary /></div>
+      <div class="gt-bal"><BalanceForCrew /></div>
+    </Gets>
+    <Lines id="tm" data={P.tourManagers} />
+    <Quotes roles={P.quotes} />
+    <AppBand />
+    <Before data={P.before} />
+    <Others data={P.others} />
+    <AudienceClose page="crew" data={P.close} />
+  </main>
+
+  <Footer apps={false} />
+</Base>

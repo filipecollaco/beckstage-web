@@ -1,0 +1,14 @@
+---
+/* A section of a reading page: its title and its lines. */
+import Text from './Text.astro';
+
+interface Props { id: string; h2: string; lines?: string[] }
+const { id, h2, lines = [] } = Astro.props;
+---
+<section class="rd-section" aria-labelledby={id}>
+  <h2 class="rd-h2" id={id}>{h2}</h2>
+  <div class="rd-body">
+    {lines.map((l) => <p><Text text={l} /></p>)}
+    <slot />
+  </div>
+</section>

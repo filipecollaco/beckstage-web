@@ -1,0 +1,45 @@
+---
+import '@fontsource/jetbrains-mono/500.css';
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import '../styles/audience.css';
+import '../styles/app-shots.css';
+
+import AudienceHero from '../components/aud/AudienceHero.astro';
+import Changes from '../components/aud/Changes.astro';
+import Lines from '../components/aud/Lines.astro';
+import Invited from '../components/Invited.astro';
+import Price from '../components/aud/Price.astro';
+import Before from '../components/Before.astro';
+import AudienceClose from '../components/aud/AudienceClose.astro';
+import Footer from '../components/Footer.astro';
+import PhoneItinerary from '../components/app/PhoneItinerary';
+import { EarningsQuestion } from '../components/app/Money';
+import { ARTISTS as P, LINKS, SHOW } from '../data/site';
+---
+<Base title={P.meta.title} description={P.meta.description} path={LINKS.artists} og="/og-artists.png">
+  <AudienceHero page="artists" hero={P.hero}>
+    <div class="ah-fit ah-fit-phone"><PhoneItinerary person={SHOW.band[0]} /></div>
+  </AudienceHero>
+
+  <main>
+    <Changes data={P.changes} />
+    <section class="mn-section am-section" aria-labelledby="am-h2">
+      <div class="bk-wrap mn-grid">
+        <div class="mn-copy">
+          <h2 class="bk-h2" id="am-h2">{P.money.h2}</h2>
+          <ul class="mn-lines">{P.money.lines.map((l) => <li>{l}</li>)}</ul>
+          <p class="mn-record">{P.money.record}</p>
+        </div>
+        <div class="am-shot" aria-hidden="true"><EarningsQuestion /></div>
+      </div>
+    </section>
+    <Lines id="wm" data={P.withManager} />
+    <Invited data={P.invited} />
+    <Price data={P.price} />
+    <Before data={P.before} />
+    <AudienceClose page="artists" data={P.close} />
+  </main>
+
+  <Footer apps={false} />
+</Base>

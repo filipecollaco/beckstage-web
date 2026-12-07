@@ -1,0 +1,280 @@
+/* ===========================================================================
+   The six pages of the third delivery: /how-it-works, /pricing,
+   /who-sees-what, /contact, /app, /delete-account. They use the home's and
+   the audience pages' pieces (home.css, audience.css); only what those have
+   no piece for is here. These files load before site.css, so a rule that
+   meets one of site.css's selectors carries a parent.
+   =========================================================================== */
+
+/* ---- the top: the home's lit band, with a page's own copy ------------------- */
+.hx.pg-top .bk-h1 { max-width: 920px; font-size: 72px; line-height: 1.02; }
+.pg-top .ah-label + .bk-h1 { margin-top: 16px; }
+.pg-top .pg-sub2 { margin-top: 10px; max-width: 640px; font-size: 17px; line-height: 1.5; color: rgba(255,249,243,0.62); text-wrap: pretty; }
+@media (max-width: 1100px) { .hx.pg-top .bk-h1 { font-size: 60px; } }
+@media (max-width: 760px) {
+  .hx.pg-top .bk-h1 { font-size: 42px; line-height: 1.04; }
+  .pg-top .ah-label + .bk-h1 { margin-top: 12px; }
+  .pg-top .pg-sub2 { font-size: 15.5px; }
+}
+@media (max-width: 760px) and (max-height: 640px) {
+  .hx.pg-top .bk-h1 { font-size: 32px; }
+  .pg-top .ah-label + .bk-h1 { margin-top: 8px; }
+  .pg-top .pg-sub2 { margin-top: 6px; font-size: 14px; line-height: 1.4; }
+}
+
+/* ===========================================================================
+   /pricing
+   =========================================================================== */
+.prc-top .hx-copy { padding-bottom: 56px; }
+/* The switch and the tabs, on the dark. */
+.prc-controls { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 36px; }
+.prc-bill { display: flex; align-items: center; gap: 14px; }
+.prc-bill.is-off { visibility: hidden; }
+.hv2 .seg.prc-seg { background: rgba(255,249,243,0.08); border-color: rgba(255,249,243,0.16); }
+.hv2 .prc-seg button { color: rgba(255,249,243,0.72); padding: 8px 20px; }
+.hv2 .prc-seg button:hover { color: #fff; }
+.hv2 .prc-seg button.is-active { background: var(--spotlightFg); color: var(--text); box-shadow: none; }
+.prc-save { font-size: 13px; font-weight: 600; color: #57c98c; white-space: nowrap; }
+.prc-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.prc-tab { font-family: var(--body); font-size: 15px; font-weight: 600; line-height: 1.3; padding: 11px 20px; border-radius: 999px; cursor: pointer;
+  background: transparent; color: rgba(255,249,243,0.82); border: 1px solid rgba(255,249,243,0.24); transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease); }
+.prc-tab:hover { border-color: rgba(255,249,243,0.6); color: #fff; }
+.prc-tab.is-active { background: var(--spotlightFg); border-color: var(--spotlightFg); color: var(--text); }
+.prc-tab:focus-visible, .hv2 .prc-seg button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+.prc-plans { background: var(--bg); padding: 72px 0 104px; }
+.prc-plans .price-grid { margin-top: 0; }
+.prc-plans .crew-panel { margin-top: 0; }
+.prc-plans .price-card h3, .prc-plans .price-card p { margin: 0; }
+.prc-plans .bk-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.crew-panel-cta .crew-panel-link { justify-content: center; margin-top: 4px; font-size: 14.5px; }
+
+/* The rule and the four guarantees. */
+.prc-rules-section { background: var(--bg); border-top: 1px solid var(--border); padding: 104px 0; }
+.prc-rules-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 64px; align-items: start; }
+.prc-rule { font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.25; letter-spacing: -0.02em; color: var(--text); text-wrap: pretty; }
+.prc-rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+.prc-rules li { display: flex; gap: 14px; align-items: flex-start; }
+.prc-rules-ic { flex: none; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--surface); border: 1px solid var(--borderMid); color: var(--text); }
+.prc-rules h3 { font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.35; letter-spacing: -0.01em; color: var(--text); }
+.prc-rules p { margin-top: 6px; font-size: 15.5px; line-height: 1.55; color: var(--textBody); text-wrap: pretty; }
+@media (max-width: 1100px) { .prc-rules-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+
+@media (max-width: 760px) {
+  .prc-top .hx-copy { padding-bottom: 36px; }
+  .prc-controls { margin-top: 24px; gap: 12px; width: 100%; }
+  .prc-tabs { flex-direction: column; gap: 6px; width: 100%; }
+  .prc-tab { width: 100%; text-align: left; padding: 10px 16px; font-size: 14.5px; }
+  .prc-plans { padding: 40px 0 64px; }
+  .prc-rules-section { padding: 56px 0; }
+  .prc-rule { font-size: 23px; }
+  .prc-rules { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .prc-rules h3 { font-size: 17px; }
+  .prc-rules p { font-size: 15px; }
+}
+@media (max-width: 760px) and (max-height: 640px) {
+  .prc-controls { margin-top: 14px; gap: 8px; }
+  .hv2 .prc-seg button { padding: 6px 16px; font-size: 13px; }
+  .prc-tab { padding: 7px 14px; font-size: 13.5px; }
+}
+
+/* ===========================================================================
+   /how-it-works
+   =========================================================================== */
+.hw-group { background: var(--bg); padding: 112px 0 40px; }
+.hw-group.is-alt { background: var(--surfaceAlt); border-top: 1px solid var(--border); }
+.hw-group .hw-label { color: var(--textMuted); }
+.hw-steps { list-style: none; margin: 28px 0 0; padding: 0; }
+.hw-step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; padding: 40px 0 72px; border-top: 1px solid var(--border); }
+.hw-n { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--borderStrong);
+  font-family: var(--display); font-weight: 600; font-size: 16px; color: var(--text); background: var(--surface); }
+.hw-title { margin-top: 22px; font-family: var(--display); font-weight: 600; font-size: 34px; line-height: 1.12; letter-spacing: -0.022em; color: var(--text); text-wrap: balance; }
+.hw-line { margin-top: 16px; max-width: 480px; font-size: 18px; line-height: 1.55; color: var(--textBody); text-wrap: pretty; }
+.hw-text .hw-link { margin-top: 22px; }
+.hw-download { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 22px; font-family: var(--body); font-weight: 600; font-size: 15px; color: var(--text); }
+.hw-dot { color: var(--textSubtle); }
+/* The screen, on its panel. */
+.hw-shot { display: flex; justify-content: center; align-items: center; min-height: 420px; padding: 48px 40px; border-radius: 24px; background: var(--surfaceAlt); border: 1px solid var(--border); overflow: hidden; }
+.hw-group.is-alt .hw-shot { background: var(--bg); }
+.hw-phone { zoom: 0.78; }
+.hw-shot-1 .hw-phone, .hw-shot-6 .hw-phone, .hw-shot-3 .hw-phone { margin-bottom: -150px; align-self: flex-start; }
+.hw-shot-1, .hw-shot-3, .hw-shot-6 { align-items: flex-start; padding-bottom: 0; max-height: 560px; }
+.hw-block { width: 100%; max-width: 440px; }
+.hw-block .ax-block { box-shadow: 0 1px 2px rgba(99,65,30,0.06), 0 18px 44px rgba(99,65,30,0.12); }
+.hw-stack { display: flex; flex-direction: column; gap: 14px; }
+.hw-sheet { display: block; width: 100%; max-width: 420px; height: auto; border-radius: 4px; box-shadow: 0 1px 2px rgba(99,65,30,0.08), 0 24px 50px rgba(99,65,30,0.18); }
+.hw-shot-5 { padding-bottom: 0; align-items: flex-start; max-height: 520px; }
+.hw-acc { position: relative; width: 100%; }
+.hw-acc-ws { zoom: 0.66; width: 760px; max-width: none; }
+.hw-acc-wsm { display: none; }
+.hw-acc-rc { position: absolute; right: -14px; bottom: -40px; zoom: 0.78; }
+.hw-close { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 480px; }
+.hw-close-q, .hw-close-wf { zoom: 0.76; }
+.hw-bal { width: 100%; max-width: 360px; }
+.hw-shot-10 .ax-month { box-shadow: 0 1px 2px rgba(99,65,30,0.06), 0 18px 44px rgba(99,65,30,0.12); }
+
+/* The button after Show day. */
+.hw-mid { position: relative; background: var(--spotlight); padding: 72px 0; overflow: hidden; }
+.hw-mid::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 90% at 50% 0%, rgba(255,143,0,0.16), transparent 70%); }
+.hw-mid-inner { position: relative; display: flex; justify-content: center; }
+.hw-mid .ab { align-items: center; }
+
+@media (max-width: 1100px) {
+  .hw-step { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hw-acc-ws { zoom: 0.7; }
+}
+@media (max-width: 760px) {
+  .hw-group { padding: 64px 0 16px; }
+  .hw-steps { margin-top: 16px; }
+  .hw-step { padding: 28px 0 44px; gap: 24px; }
+  .hw-n { width: 34px; height: 34px; font-size: 14px; }
+  .hw-title { margin-top: 16px; font-size: 26px; }
+  .hw-line { font-size: 16px; }
+  .hw-shot { min-height: 0; padding: 24px 16px; border-radius: 18px; }
+  .hw-shot-1, .hw-shot-3, .hw-shot-6 { padding-bottom: 0; max-height: 470px; }
+  .hw-phone { zoom: 0.72; }
+  .hw-shot-5 { max-height: 420px; }
+  /* The web worksheet, as wide as it reads; the receipt under it. */
+  .hw-acc { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .hw-acc-ws { display: none; }
+  .hw-acc-wsm { display: block; width: 100%; }
+  .hw-acc-rc { position: static; zoom: 0.8; }
+  .hw-close-q, .hw-close-wf { zoom: 1; }
+  .hw-shot-10 .ax-month { zoom: 0.82; }
+  .hw-mid { padding: 48px 0; }
+}
+
+/* ===========================================================================
+   Reading pages: /who-sees-what, /contact, /delete-account (text only)
+   =========================================================================== */
+.hv2.rd-top { background: var(--spotlight); }
+.hv2.rd-top::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 120% at 85% 0%, rgba(255,143,0,0.16), transparent 70%); }
+.rd-top .rd-top-copy { position: relative; z-index: 2; padding-top: 136px; padding-bottom: 72px; }
+.rd-top .bk-h1 { color: var(--spotlightFg); font-size: 64px; line-height: 1.04; letter-spacing: -0.03em; max-width: 900px; text-wrap: balance; }
+.rd-sub { margin-top: 18px; max-width: 640px; font-size: 20px; line-height: 1.5; color: rgba(255,249,243,0.78); text-wrap: pretty; }
+.rd-top .rd-btn { margin-top: 32px; }
+.rd-top .rd-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+.rd-main { background: var(--bg); }
+.rd-wrap { padding-top: 40px; padding-bottom: 96px; }
+.rd-section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; padding: 44px 0; border-top: 1px solid var(--border); }
+.rd-section:first-child { border-top: 0; }
+.rd-section.rd-wide { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.rd-h2 { font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.018em; color: var(--text); text-wrap: balance; }
+.rd-body { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
+.rd-body p { font-size: 17.5px; line-height: 1.6; color: var(--textBody); text-wrap: pretty; }
+.rd-body p strong { font-weight: 600; color: var(--text); }
+.rd-body .bk-more { margin-top: 6px; align-self: flex-start; }
+.pg-mail { color: var(--foreground); font-weight: 600; text-decoration: none; }
+.pg-mail:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pg-mail:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 3px; }
+.rd-policy { padding-top: 44px; border-top: 1px solid var(--border); font-size: 17.5px; line-height: 1.6; color: var(--textBody); }
+
+/* The money, role by role: a table on a wide screen, cards on a phone. Sees and
+   Doesn't see are told apart by their label and their mark, not by colour alone. */
+.ws-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.ws-table th, .ws-table td { padding: 18px 22px; text-align: left; vertical-align: top; border-top: 1px solid var(--border); font-size: 15.5px; line-height: 1.55; }
+.ws-table thead th, .ws-table thead td { border-top: 0; background: var(--surfaceMuted); font-family: var(--body); font-weight: 600; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--textMuted); padding-top: 14px; padding-bottom: 14px; }
+.ws-table tbody th { width: 28%; font-family: var(--display); font-weight: 600; font-size: 16.5px; line-height: 1.4; color: var(--text); }
+.ws-table td { width: 36%; color: var(--textBody); }
+.ws-table td + td { border-left: 1px solid var(--border); }
+.ws-table tbody th { border-right: 1px solid var(--border); }
+.ws-tag { display: none; }
+.ws-table thead td { border-right: 1px solid var(--border); }
+
+/* /contact */
+.rd-top .ct-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: end; }
+/* The offer of help, beside the button: a question and its answer, as on the
+   other pages, on the dark. */
+.ct-qa { margin: 0; padding-left: 32px; border-left: 1px solid rgba(255,249,243,0.18); }
+.ct-qa dt { font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.3; letter-spacing: -0.012em; color: var(--spotlightFg); text-wrap: balance; }
+.ct-qa dd { margin: 10px 0 0; font-size: 17px; line-height: 1.6; color: rgba(255,249,243,0.76); text-wrap: pretty; }
+.ct-links { display: flex; gap: 28px; padding: 48px 0 64px; }
+
+/* /delete-account */
+.da-list { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+.da-item { padding: 22px 24px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+.da-item dt { font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.35; letter-spacing: -0.01em; color: var(--text); text-wrap: pretty; }
+.da-item dd { margin: 8px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--textBody); text-wrap: pretty; }
+
+/* The close of /who-sees-what. */
+.rd-close-line { font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.3; letter-spacing: -0.02em; color: var(--spotlightFg); text-align: center; text-wrap: balance; }
+.rd-close .pg-mail { color: var(--tintStrong); }
+.rd-close .ab { margin-top: 32px; }
+
+@media (max-width: 1100px) {
+  .rd-section { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 760px) {
+  .rd-top .rd-top-copy { padding-top: 104px; padding-bottom: 44px; }
+  .rd-top .bk-h1 { font-size: 40px; }
+  .rd-sub { font-size: 17px; }
+  .rd-wrap { padding-top: 16px; padding-bottom: 56px; }
+  .rd-section { padding: 32px 0; }
+  .rd-h2 { font-size: 22px; }
+  .rd-body p, .rd-policy { font-size: 16px; }
+  /* The table becomes one card per role, each answer under its own label. */
+  .ws-table, .ws-table tbody, .ws-table tr, .ws-table th, .ws-table td { display: block; width: auto; }
+  .ws-table { background: none; border: 0; border-radius: 0; }
+  .ws-table thead { display: none; }
+  .ws-table tbody tr { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .ws-table tbody th { width: auto; border: 0; padding: 16px 16px 4px; font-size: 16px; }
+  .ws-table td { width: auto; border: 0; padding: 8px 16px; font-size: 15px; }
+  .ws-table td + td { border-left: 0; border-top: 1px dashed var(--border); }
+  .ws-table td:last-child { padding-bottom: 16px; }
+  .ws-table td.is-empty { display: none; }
+  .ws-table tbody th { border-right: 0; }
+  .ws-tag { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-family: var(--body); font-weight: 600; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .ws-yes .ws-tag { color: var(--success); }
+  .ws-no .ws-tag { color: var(--textMuted); }
+  .rd-close-line { font-size: 22px; }
+  .rd-top .ct-top { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .ct-qa { padding-left: 0; padding-top: 28px; border-left: 0; border-top: 1px solid rgba(255,249,243,0.18); }
+  .ct-qa dt { font-size: 19px; }
+  .ct-qa dd { font-size: 16px; }
+  .ct-links { flex-direction: column; gap: 14px; padding: 32px 0 44px; }
+  .da-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .da-item { padding: 18px; }
+  .da-item dt { font-size: 17px; }
+  .da-item dd { font-size: 15px; }
+}
+
+/* ===========================================================================
+   /app
+   =========================================================================== */
+.ap-top .ap-copy { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
+.ap-copy-text { min-width: 0; }
+.ap-badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.ap-badges .store-badge-img:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+/* The QR code opens this page on a phone: on a desktop only. */
+.ap-qr { flex: none; display: flex; flex-direction: column; align-items: center; gap: 12px; text-decoration: none; }
+.ap-qr img { display: block; width: 132px; height: 132px; padding: 10px; border-radius: 16px; background: var(--spotlightFg); }
+.ap-qr span { font-size: 13.5px; font-weight: 600; color: rgba(255,249,243,0.78); }
+@media (max-width: 980px) { .ap-qr { display: none; } }
+
+.ap-lines { background: var(--bg); padding: 40px 0 72px; }
+.ap-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; padding: 56px 0; border-top: 1px solid var(--border); }
+.ap-row:first-child { border-top: 0; }
+.ap-row.is-flip .ap-line { order: 2; }
+.ap-line { font-family: var(--display); font-weight: 600; font-size: 40px; line-height: 1.1; letter-spacing: -0.025em; color: var(--text); text-wrap: balance; max-width: 480px; }
+.ap-shot { display: flex; justify-content: center; align-items: flex-start; max-height: 600px; padding: 48px 32px 0; border-radius: 24px; background: var(--surfaceAlt); border: 1px solid var(--border); overflow: hidden; }
+.ap-phone { zoom: 0.78; margin-bottom: -120px; }
+
+@media (max-width: 760px) {
+  .ap-top .ap-copy { display: block; }
+  .ap-badges { margin-top: 24px; }
+  .ap-lines { padding: 16px 0 40px; }
+  .ap-row { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 36px 0; }
+  .ap-row.is-flip .ap-line { order: 0; }
+  .ap-line { font-size: 28px; }
+  .ap-shot { max-height: 470px; padding: 24px 16px 0; border-radius: 18px; }
+  .ap-phone { zoom: 0.72; }
+}
+@media (max-width: 760px) and (max-height: 640px) {
+  .ap-badges { margin-top: 14px; }
+  .ap-badges .store-badge-img img { height: 40px; }
+}
+/* The receipt is the point of the third screen: the whole phone shows. */
+.ap-row:nth-child(3) .ap-shot { max-height: none; padding-bottom: 40px; }
+.ap-row:nth-child(3) .ap-phone { margin-bottom: 0; }

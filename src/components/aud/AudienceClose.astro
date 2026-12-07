@@ -1,0 +1,20 @@
+---
+/* The close of an audience page, on the home's dark close: the title, the
+   line if there is one, the account button with `No card.`, and the link. */
+import AccountButton from './AccountButton.astro';
+import { Icon } from '../icons';
+
+interface Props {
+  page: 'managers' | 'artists' | 'crew';
+  data: { h2: string; line?: string; href: string; link?: { label: string; href: string } };
+}
+const { page, data } = Astro.props;
+---
+<section class="hc-section ac-section" aria-labelledby="ac-h2">
+  <div class="bk-wrap hc-inner">
+    <h2 class="hc-h2" id="ac-h2">{data.h2}</h2>
+    {data.line ? <p class="ac-line">{data.line}</p> : null}
+    <AccountButton href={data.href} event={`${page}+close`} />
+    {data.link ? <a class="bk-more is-dark" href={data.link.href}>{data.link.label}<Icon name="arrow" size={16} /></a> : null}
+  </div>
+</section>

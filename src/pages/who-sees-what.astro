@@ -1,0 +1,67 @@
+---
+/* /who-sees-what: who sees the fees, the commissions, the accounts and the
+   contacts on a show. A page to look things up in: text only. */
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import '../styles/audience.css';
+import '../styles/pages.css';
+
+import ReadTop from '../components/pg/ReadTop.astro';
+import ReadSection from '../components/pg/ReadSection.astro';
+import Text from '../components/pg/Text.astro';
+import AccountButton from '../components/aud/AccountButton.astro';
+import Footer from '../components/Footer.astro';
+import { Icon } from '../components/icons';
+import { LINKS, WHO as P } from '../data/site';
+---
+<Base title={P.meta.title} description={P.meta.description} path={LINKS.whoSeesWhat} og="/og-who-sees-what.png">
+  <ReadTop h1={P.h1} sub={P.sub} />
+
+  <main class="rd-main">
+    <div class="bk-wrap rd-wrap">
+      <ReadSection id="ws-open" h2={P.open.h2} lines={P.open.lines} />
+      <ReadSection id="ws-roadbook" h2={P.roadbook.h2} lines={P.roadbook.lines} />
+
+      <section class="rd-section rd-wide" aria-labelledby="ws-money">
+        <h2 class="rd-h2" id="ws-money">{P.money.h2}</h2>
+        <table class="ws-table">
+          <thead>
+            <tr><td></td><th scope="col">{P.money.sees}</th><th scope="col">{P.money.notSees}</th></tr>
+          </thead>
+          <tbody>
+            {P.money.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.who}</th>
+                <td class="ws-yes"><span class="ws-tag" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>{P.money.sees}</span><span>{r.sees}</span></td>
+                <td class:list={['ws-no', { 'is-empty': !r.not }]}>{r.not ? <><span class="ws-tag" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>{P.money.notSees}</span><span>{r.not}</span></> : null}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <ReadSection id="ws-balances" h2={P.balances.h2}>
+        {P.balances.lines.map((l) => <p><strong>{l.b}</strong>{l.t}{l.b2 ? <strong>{l.b2}</strong> : null}{l.t2}</p>)}
+      </ReadSection>
+      <ReadSection id="ws-notyet" h2={P.notYet.h2} lines={P.notYet.lines} />
+      <ReadSection id="ws-profile" h2={P.profile.h2} lines={P.profile.lines} />
+      <ReadSection id="ws-leaves" h2={P.leaves.h2} lines={P.leaves.lines} />
+      <ReadSection id="ws-team" h2={P.team.h2} lines={P.team.lines} />
+      <ReadSection id="ws-data" h2={P.data.h2} lines={P.data.lines}>
+        <p>{P.data.policy.pre}<a class="pg-mail" href={P.data.policy.href}>{P.data.policy.label}</a>{P.data.policy.post}</p>
+      </ReadSection>
+      <ReadSection id="ws-take" h2={P.take.h2} lines={P.take.lines}>
+        <a class="bk-more" href={P.take.link.href}>{P.take.link.label}<Icon name="arrow" size={16} /></a>
+      </ReadSection>
+    </div>
+
+    <section class="hc-section ac-section rd-close">
+      <div class="bk-wrap hc-inner">
+        <p class="rd-close-line"><Text text={P.close.line} /></p>
+        <AccountButton href={P.close.href} event="who+close" />
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>

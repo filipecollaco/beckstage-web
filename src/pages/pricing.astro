@@ -1,36 +1,49 @@
 ---
-/* /pricing: the plans and the FAQ, as they were on the home, then the close. */
+/* /pricing: the top with the switch and the tabs, the plans of the tab, the
+   rule and the four guarantees, the questions, and the close. */
 import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import '../styles/audience.css';
+import '../styles/pages.css';
+
 import Nav from '../components/Nav.astro';
-import Close from '../components/Close.astro';
+import Before from '../components/Before.astro';
+import HomeClose from '../components/HomeClose.astro';
 import Footer from '../components/Footer.astro';
-import Pricing from '../components/Pricing';
-import Faq from '../components/Faq';
-import { FAQ_HEAD, PRICING } from '../data/site';
-
-const title = 'Beckstage · Pricing';
+import { PricingControls, PricingPlans } from '../components/Pricing';
+import { Icon } from '../components/icons';
+import { LINKS, PRICING as P } from '../data/site';
 ---
-<Base title={title} description={PRICING.lead} path="/pricing">
-    <Nav bar="fixed" />
+<Base title={P.meta.title} description={P.meta.description} path={LINKS.pricing} og="/og-pricing.png">
+  <header class="hv2 hx pg-top prc-top">
+    <Nav bar="hero" />
+    <div class="bk-wrap hx-copy pg-copy">
+      <h1 class="bk-h1">{P.h1}</h1>
+      <p class="hv2-sub">{P.lead}</p>
+      <p class="pg-sub2">{P.lead2}</p>
+      <PricingControls client:load />
+    </div>
+  </header>
 
-    <main class="pricing-page">
-      <section class="bk-section pricing-section" id="pricing">
-        <Pricing client:load />
-      </section>
+  <main>
+    <section class="prc-plans" aria-label="Plans">
+      <PricingPlans client:load />
+    </section>
 
-      <section class="bk-section faq-section" id="faq">
-        <div class="bk-wrap faq-grid">
-          <div class="faq-head">
-            <p class="bk-eyebrow">{FAQ_HEAD.eyebrow}</p>
-            <h2 class="bk-h2">{FAQ_HEAD.h2}</h2>
-            <p class="bk-lead">{FAQ_HEAD.lead}</p>
-          </div>
-          <Faq client:idle />
-        </div>
-      </section>
+    <section class="prc-rules-section" aria-labelledby="prc-rule">
+      <div class="bk-wrap prc-rules-grid">
+        <h2 class="prc-rule" id="prc-rule">{P.rule}</h2>
+        <ul class="prc-rules">
+          {P.rules.map((r) => (
+            <li><span class="prc-rules-ic" aria-hidden="true"><Icon name="check" size={16} /></span><div><h3>{r.t}</h3><p>{r.d}</p></div></li>
+          ))}
+        </ul>
+      </div>
+    </section>
 
-      <Close />
-    </main>
+    <Before data={P.before} />
+    <HomeClose />
+  </main>
 
-    <Footer />
+  <Footer />
 </Base>

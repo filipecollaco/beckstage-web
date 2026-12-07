@@ -1,0 +1,52 @@
+---
+/* /crew · Your other artists: the line and `Copy link`, which copies the
+   home's address and says so. It opens nothing. */
+interface Props {
+  data: { h2: string; line: string; copy: string; copied: string; url: string };
+}
+const { data } = Astro.props;
+---
+<section class="ot-section" aria-labelledby="ot-h2">
+  <div class="bk-wrap ot-inner">
+    <div class="ot-copy">
+      <h2 class="bk-h2 ot-h2" id="ot-h2">{data.h2}</h2>
+      <p class="ot-line">{data.line}</p>
+    </div>
+    <div class="ot-action">
+      <button class="bk-btn bk-btn-ghost ot-btn plausible-event-name=Copy+link" type="button" data-url={data.url} data-copied={data.copied}>
+        <svg class="ot-ic ot-ic-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" /></svg>
+        <svg class="ot-ic ot-ic-done" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z" /></svg>
+        <span class="ot-label">{data.copy}</span>
+      </button>
+      <span class="ot-status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.ot-btn');
+  if (btn) {
+    const label = btn.querySelector('.ot-label')!;
+    const status = document.querySelector('.ot-status')!;
+    const idle = label.textContent ?? '';
+    let t = 0;
+    const copy = async (text: string) => {
+      try { await navigator.clipboard.writeText(text); return true; } catch { /* fall through */ }
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      ta.remove();
+      return ok;
+    };
+    btn.addEventListener('click', async () => {
+      if (!(await copy(btn.dataset.url!))) return;
+      label.textContent = btn.dataset.copied!;
+      status.textContent = btn.dataset.copied!;
+      btn.classList.add('is-done');
+      clearTimeout(t);
+      t = window.setTimeout(() => { label.textContent = idle; status.textContent = ''; btn.classList.remove('is-done'); }, 2400);
+    });
+  }
+</script>

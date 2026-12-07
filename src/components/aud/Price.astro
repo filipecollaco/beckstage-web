@@ -1,0 +1,19 @@
+---
+/* The price: its title, every one of its lines, and the way to /pricing. No
+   plan cards, no calculator, no monthly and yearly switch. */
+import { Icon } from '../icons';
+
+interface Props {
+  data: { h2: string; lines: string[]; link: { label: string; href: string } };
+}
+const { data } = Astro.props;
+---
+<section class="pr-section" aria-labelledby="pr-h2">
+  <div class="bk-wrap pr-grid">
+    <h2 class="bk-h2 pr-h2" id="pr-h2">{data.h2}</h2>
+    <div class="pr-body">
+      <ul class="pr-lines">{data.lines.map((l) => <li>{l}</li>)}</ul>
+      <a class="bk-more" href={data.link.href}>{data.link.label}<Icon name="arrow" size={16} /></a>
+    </div>
+  </div>
+</section>

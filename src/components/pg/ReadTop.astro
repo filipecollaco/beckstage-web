@@ -1,0 +1,16 @@
+---
+/* The top of a reading page: the dark band with no picture, the title, the
+   line under it, and a button if the page has one. */
+import Nav from '../Nav.astro';
+
+interface Props { h1: string; sub?: string }
+const { h1, sub } = Astro.props;
+---
+<header class="hv2 rd-top">
+  <Nav bar="hero" />
+  <div class="bk-wrap rd-top-copy">
+    <h1 class="bk-h1">{h1}</h1>
+    {sub ? <p class="rd-sub">{sub}</p> : null}
+    <slot />
+  </div>
+</header>

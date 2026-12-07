@@ -1,0 +1,11 @@
+---
+/* 8 · The price, in one line, and the way to the plans. */
+import { PRICE_LINE } from '../data/site';
+import { Icon } from './icons';
+---
+<section class="pl-section">
+  <div class="bk-wrap pl-inner">
+    <p class="pl-line">{PRICE_LINE.line}</p>
+    <a class="bk-more" href={PRICE_LINE.link.href}>{PRICE_LINE.link.label}<Icon name="arrow" size={16} /></a>
+  </div>
+</section>

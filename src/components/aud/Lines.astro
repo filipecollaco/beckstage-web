@@ -1,0 +1,20 @@
+---
+/* A short block: the title, its lines, and a link if it has one. */
+import { Icon } from '../icons';
+
+interface Props {
+  id: string;
+  data: { h2: string; lines: string[]; link?: { label: string; href: string } };
+  tone?: 'bg' | 'alt';
+}
+const { id, data, tone = 'bg' } = Astro.props;
+---
+<section class:list={['ln-section', `is-${tone}`]} aria-labelledby={`${id}-h2`}>
+  <div class="bk-wrap ln-grid">
+    <h2 class="bk-h2 ln-h2" id={`${id}-h2`}>{data.h2}</h2>
+    <div class="ln-body">
+      {data.lines.map((l) => <p>{l}</p>)}
+      {data.link ? <a class="bk-more" href={data.link.href}>{data.link.label}<Icon name="arrow" size={16} /></a> : null}
+    </div>
+  </div>
+</section>
