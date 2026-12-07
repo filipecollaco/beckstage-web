@@ -100,6 +100,10 @@
 .hw-phone { zoom: 0.78; }
 .hw-shot-1 .hw-phone, .hw-shot-6 .hw-phone, .hw-shot-3 .hw-phone { margin-bottom: -150px; align-self: flex-start; }
 .hw-shot-1, .hw-shot-3, .hw-shot-6 { align-items: flex-start; padding-bottom: 0; max-height: 560px; }
+/* The show day runs to six rows: these two are cut just under the Show row, above the phone's own tab bar. */
+.hw-shot-3 .hw-phone { margin-bottom: -99px; }
+.hw-shot-6 .hw-phone { margin-bottom: -106px; }
+.hw-shot-3, .hw-shot-6 { max-height: 600px; }
 .hw-block { width: 100%; max-width: 440px; }
 .hw-block .ax-block { box-shadow: 0 1px 2px rgba(99,65,30,0.06), 0 18px 44px rgba(99,65,30,0.12); }
 .hw-stack { display: flex; flex-direction: column; gap: 14px; }
@@ -133,6 +137,8 @@
   .hw-line { font-size: 16px; }
   .hw-shot { min-height: 0; padding: 24px 16px; border-radius: 18px; }
   .hw-shot-1, .hw-shot-3, .hw-shot-6 { padding-bottom: 0; max-height: 470px; }
+  .hw-shot-3 { max-height: 503px; }
+  .hw-shot-6 { max-height: 496px; }
   .hw-phone { zoom: 0.72; }
   .hw-shot-5 { max-height: 420px; }
   /* The web worksheet, as wide as it reads; the receipt under it. */
@@ -278,3 +284,6 @@
 /* The receipt is the point of the third screen: the whole phone shows. */
 .ap-row:nth-child(3) .ap-shot { max-height: none; padding-bottom: 40px; }
 .ap-row:nth-child(3) .ap-phone { margin-bottom: 0; }
+/* The first screen is the itinerary, whose show day runs to six rows: cut just under the Show row, above the phone's own tab bar. */
+.ap-row:nth-child(1) .ap-phone { margin-bottom: -99px; }
+@media (max-width: 760px) { .ap-row:nth-child(1) .ap-shot { max-height: 503px; } }

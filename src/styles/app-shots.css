@@ -34,6 +34,10 @@
 .ax-dayband-label { font: 600 11px/13px var(--body); letter-spacing: 0.66px; text-transform: uppercase; color: #6b5d54; }
 .ax-dayband-label.is-show { color: #c84300; }
 .ax-dayband-dot { width: 5px; height: 5px; border-radius: 3px; background: #ff8f00; }
+/* Any other day: surfaceAlt and the plain hairline (the show day alone is tinted). */
+.ax-dayband.is-plain { background: #fcf3e8; border-bottom-color: #efe4d8; }
+/* Days stack flush: a hairline above every band after the first. */
+.ax-dayband.has-rule { border-top: 1px solid #efe4d8; }
 .ax-row { display: flex; align-items: center; gap: 10px; padding: 10px 8px 10px 12px; }
 .ax-row.has-note { align-items: flex-start; }
 .ax-row-time { width: 44px; flex-shrink: 0; display: flex; flex-direction: column; }
@@ -87,6 +91,13 @@
 .ax-block-sum b { font-weight: 600; color: #c84300; }
 .ax-block-body { padding: 0 14px 14px; }
 .ax-rows { border-top: 1px solid #efe4d8; }
+/* The Overview's day pills (OverviewNowBody), shown once there is a second day. */
+.ax-daypills { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 14px 10px; }
+.ax-daypill { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px; border-radius: 999px; border: 1px solid #efe4d8; background: #fff; font: 600 11.5px/17px var(--body); color: #3a312b; }
+.ax-daypill b { font: 500 11px/13px var(--body); color: #8c7e76; font-variant-numeric: tabular-nums; }
+.ax-daypill i { width: 5px; height: 5px; border-radius: 3px; background: #ff8f00; }
+.ax-daypill.is-on { background: #161616; border-color: #161616; color: #fff; }
+.ax-daypill.is-on b { color: rgba(255,255,255,0.7); }
 .ax-group { background: #fcf3e8; border: 1px solid #efe4d8; border-radius: 8px; overflow: hidden; }
 .ax-person { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 10px; }
 .ax-person + .ax-person, .ax-person + .ax-strip { border-top: 1px solid #efe4d8; }

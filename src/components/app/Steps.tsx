@@ -8,6 +8,7 @@ import {
 import { SHOW } from '../../data/site';
 import { DayBand, Rows } from './Itinerary';
 import { Initials, Mdi, Phone, TabBar } from './kit';
+import { COUNT, NEXT_DAY, NEXT_ITEMS } from './show';
 
 const lena = SHOW.crew.sound;
 const piotr = SHOW.crew.driver;
@@ -86,10 +87,14 @@ export function PhoneHome() {
             <span className="ax-pill ax-sc-maps"><Mdi d={mdiMapOutline} size={11} color="#c84300" />Open in Maps</span>
             <i className="ax-sc-div"></i>
             <div className="ax-m-card ax-sc-agenda">
-              <DayBand inset={12} count={4} />
-              <div className="ax-sc-fold"><span className="ax-sc-foldic"><Mdi d={mdiChevronDown} size={14} color="#6b5d54" /></span><b>1 earlier</b><span> · 09:30 – 12:15</span></div>
+              {/* ShowDayAgenda at 14:30: the journey and the check-in are behind
+                  the clock and fold into one row; the day after is whole. */}
+              <DayBand inset={12} count={COUNT.showDay} />
+              <div className="ax-sc-fold"><span className="ax-sc-foldic"><Mdi d={mdiChevronDown} size={14} color="#6b5d54" /></span><b>2 earlier</b><span> · 09:30 – 13:00</span></div>
               <div className="ax-now"><span>14:30</span><i></i></div>
-              <Rows wide={false} from={1} />
+              <Rows wide={false} from={2} />
+              <DayBand inset={12} day={NEXT_DAY} count={COUNT.nextDay} rule />
+              <Rows wide={false} items={NEXT_ITEMS} />
             </div>
             <div className="ax-cc">
               <div className="ax-cc-row">

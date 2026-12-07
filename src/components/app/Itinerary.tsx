@@ -3,7 +3,7 @@
    chevron, four faces); otherwise the phone (chevron, three). */
 import { mdiChevronDown, mdiChevronRight } from '@mdi/js';
 import { Initials, Mdi } from './kit';
-import { DAY, ITEMS, TYPE_COLOR } from './show';
+import { DAY, ITEMS, TYPE_COLOR, type Day, type Item } from './show';
 
 function Stack({ who, max, ring }: { who: string[]; max: number; ring: string }) {
   const shown = who.slice(0, max);
@@ -18,23 +18,25 @@ function Stack({ who, max, ring }: { who: string[]; max: number; ring: string })
   );
 }
 
-/** `count`: the band's item count and chevron (a collapsible band, showCount). */
-export function DayBand({ inset, count }: { inset: number; count?: number }) {
+/** `count`: the band's item count and chevron (a collapsible band, showCount).
+ *  `day`: which day (the show day by default); only the show day is tinted and
+ *  says so. `rule`: the hairline above every band after the first drawn. */
+export function DayBand({ inset, count, day = DAY, rule }: { inset: number; count?: number; day?: Day; rule?: boolean }) {
   return (
-    <div className="ax-dayband" style={{ paddingLeft: inset, paddingRight: inset }}>
-      <span className="ax-dayband-label">{DAY.band}</span>
-      <i className="ax-dayband-dot"></i>
-      <span className="ax-dayband-label is-show">{DAY.tag}</span>
+    <div className={'ax-dayband' + (day.tag ? '' : ' is-plain') + (rule ? ' has-rule' : '')} style={{ paddingLeft: inset, paddingRight: inset }}>
+      <span className="ax-dayband-label">{day.band}</span>
+      {day.tag ? <><i className="ax-dayband-dot"></i><span className="ax-dayband-label is-show">{day.tag}</span></> : null}
       {count != null ? <><span className="ax-dayband-count">{count}</span><Mdi d={mdiChevronDown} size={15} color="#6b5d54" /></> : null}
     </div>
   );
 }
 
-/** `from`: the first item drawn (the ones before it folded away). */
-export function Rows({ wide, from = 0 }: { wide: boolean; from?: number }) {
+/** `from`: the first item drawn (the ones before it folded away). `items`: a
+ *  day's rows (the show day's by default); the stripes restart on each day. */
+export function Rows({ wide, from = 0, items = ITEMS }: { wide: boolean; from?: number; items?: Item[] }) {
   return (
     <>
-      {ITEMS.slice(from).map((it, i) => {
+      {items.slice(from).map((it, i) => {
         const stripe = i % 2 === 0 ? '#ffffff' : '#fff9f3';
         return (
           <div key={it.id} className={'ax-row' + (it.note ? ' has-note' : '')} style={{ background: stripe }}>

@@ -12,6 +12,7 @@ import type { ReactNode } from 'react';
 import { SHOW } from '../../data/site';
 import { DayBand, Rows } from './Itinerary';
 import { Browser, Initials, Mark, Mdi } from './kit';
+import { COUNT, DAY, NEXT_DAY, NEXT_ITEMS, SUMMARY } from './show';
 
 const TABS = ['Overview', 'Crew', 'Contacts', 'Itinerary', 'Venue', 'Artist Riders', 'Accounting'];
 
@@ -148,8 +149,18 @@ export function BookingPane() {
       </div>
       <div className="ax-overview">
         <div className="ax-col ax-col-left">
-          <Block icon={mdiClockOutline} title="Itinerary" summary={['4 items across 1 day']} flush>
-            <div className="ax-rows"><DayBand inset={14} /><Rows wide /></div>
+          <Block icon={mdiClockOutline} title="Itinerary" summary={[SUMMARY]} flush>
+            {/* OverviewNowBody: with more than one day, the day pills; `All days`
+                counts the items, a day its rows, and the show day wears the dot. */}
+            <div className="ax-daypills">
+              <span className="ax-daypill is-on">All days<b>{COUNT.items}</b></span>
+              <span className="ax-daypill">{DAY.short}<i></i><b>{COUNT.showDay}</b></span>
+              <span className="ax-daypill">{NEXT_DAY.short}<b>{COUNT.nextDay}</b></span>
+            </div>
+            <div className="ax-rows">
+              <DayBand inset={14} /><Rows wide />
+              <DayBand inset={14} day={NEXT_DAY} rule /><Rows wide items={NEXT_ITEMS} />
+            </div>
           </Block>
           <VenueBlock />
         </div>
@@ -174,7 +185,8 @@ export function BookingPane() {
 
 export default function WebBooking() {
   return (
-    <Browser width={1120} height={680} url="app.beckstage.music/bookings">
+    // 800 high: the whole itinerary (both days) and the Accounting block fit.
+    <Browser width={1120} height={800} url="app.beckstage.music/bookings">
       <div className="ax-web"><Rail /><BookingPane /></div>
     </Browser>
   );
