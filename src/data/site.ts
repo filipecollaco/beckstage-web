@@ -64,7 +64,7 @@ export const NAV = {
 
 export const META = {
   title: 'Beckstage · Tour production and accounting',
-  description: 'The roadbook, the crew and the money for every show, shared by artists, managers, agents and crew. Free to start. Being invited is always free.',
+  description: 'The day sheet, the crew and the money for every show, shared by artists, managers, agents and crew. Free to start. Being invited is always free.',
 };
 
 /* ---- 1 · Hero ------------------------------------------------------------ */
@@ -99,7 +99,7 @@ export const ONE_SHOW = {
   intro: ['Beckstage is where artists, managers, agents and crew come together, making show and tour production', 'as easy for everyone involved', 'as it always should have been.'],
   moments: [
     { id: 'invites', label: 'When the show is booked', line: 'The artist and crew said yes, knowing their role and their fee.', loop: 9900 },
-    { id: 'day', label: 'Before the show', line: 'The roadbook lands on everyone’s phone. Nobody sent it.', loop: 7400 },
+    { id: 'day', label: 'Before the show', line: 'The day sheet lands on everyone’s phone. Nobody sent it.', loop: 7400 },
     { id: 'venue', label: 'Show day', line: 'Which door, where to park, who to ask for. Nobody calls the agent from the van.', loop: 6300 },
     { id: 'books', label: 'After the show', line: 'Books closed. On to the next one.', loop: 6300 },
   ],
@@ -229,7 +229,7 @@ export const INVITED = {
   lines: [
     'They get an email with the show, their role and their fee.',
     'They say yes in their browser. Nothing to install, nothing to pay.',
-    'From then on, the roadbook is on their phone, for your show and for every other artist they work with.',
+    'From then on, the day sheet is on their phone, for your show and for every other artist they work with.',
   ],
   link: { label: 'See what your crew gets', href: LINKS.crew },
 };
@@ -253,8 +253,8 @@ export const MONEY = {
 export const AUDIENCE = {
   h2: 'Who’s Beckstage for?',
   items: [
-    { ...AUDIENCES[0], line: 'Your artists and their crew get the roadbook and their fee, without you forwarding a thing.' },
-    { ...AUDIENCES[1], line: 'You always get the latest roadbook, and you’re told when it changes. You see the fee, the expenses and what you earn, on every show.' },
+    { ...AUDIENCES[0], line: 'Your artists and their crew get the day sheet and their fee, without you forwarding a thing.' },
+    { ...AUDIENCES[1], line: 'You always get the latest day sheet, and you’re told when it changes. You see the fee, the expenses and what you earn, on every show.' },
     { ...AUDIENCES[2], line: 'Your call times and your fees, for every artist you work with, in one account.' },
   ],
 };
@@ -313,13 +313,13 @@ export const CREATE_ACCOUNT = 'Create free account';
 export const MANAGERS = {
   meta: {
     title: 'Beckstage for managers and booking agents',
-    description: 'Every show of every artist you work with: the roadbook, the crew and your commission. Your artists and their crew join free.',
+    description: 'Every show of every artist you work with: the day sheet, the crew and your commission. Your artists and their crew join free.',
   },
   hero: {
     label: 'For managers and booking agents',
-    h1: 'Stop sending roadbooks.',
+    h1: 'Stop sending day sheets.',
     // Same as the home's card.
-    sub: 'Your artists and their crew get the roadbook and their fee, without you forwarding a thing.',
+    sub: 'Your artists and their crew get the day sheet and their fee, without you forwarding a thing.',
     href: LINKS.signupRepresentation,
     link: { label: 'See a show, start to finish', href: LINKS.howItWorks },
   },
@@ -386,12 +386,12 @@ export const MANAGERS = {
 export const ARTISTS = {
   meta: {
     title: 'Beckstage for artists and bands',
-    description: 'Run your own shows: the roadbook on everyone’s phone, the crew, and every show’s earnings split the way the band agreed. Free with up to three upcoming shows.',
+    description: 'Run your own shows: the day sheet on everyone’s phone, the crew, and every show’s earnings split the way the band agreed. Free with up to three upcoming shows.',
   },
   hero: {
     label: 'For artists and bands',
     h1: 'Nobody asks you what time load-in is.',
-    sub: 'The whole band and crew have the roadbook on their phones, and every show’s earnings are split the way you agreed.',
+    sub: 'The whole band and crew have the day sheet on their phones, and every show’s earnings are split the way you agreed.',
     href: LINKS.signupArtist,
     link: { label: 'See a show, start to finish', href: LINKS.howItWorks },
   },
@@ -419,7 +419,7 @@ export const ARTISTS = {
     h2: 'Working with a manager or a booking agent?',
     lines: [
       // Same as the home's card.
-      'You always get the latest roadbook, and you’re told when it changes. You see the fee, the expenses and what you earn, on every show.',
+      'You always get the latest day sheet, and you’re told when it changes. You see the fee, the expenses and what you earn, on every show.',
       'Not on Beckstage yet? You can invite them yourself.',
     ],
     link: { label: 'See what managers and agents get', href: LINKS.managers },
@@ -460,7 +460,7 @@ export const ARTISTS = {
 export const CREW = {
   meta: {
     title: 'Beckstage for crew and tour managers',
-    description: 'Invited to a show on Beckstage? It’s free for you. See your role and your fee, answer from your browser, and get the roadbook on your phone.',
+    description: 'Invited to a show on Beckstage? It’s free for you. See your role and your fee, answer from your browser, and get the day sheet on your phone.',
   },
   /* The top answers whoever just got an invite. No account button here: an
      invite is tied to an account only through the link in its email. */
@@ -483,7 +483,7 @@ export const CREW = {
     // Same as the home's card.
     h2: 'Your call times and your fees, for every artist you work with, in one account.',
     items: [
-      { title: 'The roadbook on your phone is always the latest one.', line: 'When something changes, you’re told. With no signal, it’s still there.' },
+      { title: 'The day sheet on your phone is always the latest one.', line: 'When something changes, you’re told. With no signal, it’s still there.' },
       { title: 'You know your fee before you say yes.', line: 'It’s on the invite, next to your role.' },
       { title: 'Bought something for the show? Photograph the receipt.', line: 'It goes straight onto the show’s accounts.' },
       // The record line is never left out.
@@ -503,7 +503,7 @@ export const CREW = {
   before: {
     h2: 'Before you answer',
     items: [
-      { q: 'What is Beckstage?', a: 'Where the people on a show share its roadbook, its crew and its money. Whoever invited you organizes their shows here.', link: { label: 'Contact', href: LINKS.contact } },
+      { q: 'What is Beckstage?', a: 'Where the people on a show share its day sheet, its crew and its money. Whoever invited you organizes their shows here.', link: { label: 'Contact', href: LINKS.contact } },
       { q: 'Do I pay anything?', a: 'No. Being invited is always free. No card, no trial.' },
       { q: 'Do I need the app?', a: 'No. You can answer and follow the show in your browser. The app is there for the road.' },
       { q: 'Who sees my fee and my phone number?', a: 'Your fee: you, the artist’s members and whoever organizes the show. Your phone and email: the people on the same show. Nobody else.' },
@@ -514,7 +514,7 @@ export const CREW = {
   },
   others: {
     h2: 'Your other artists can be here too.',
-    line: 'If a band or a manager you work with still sends the roadbook as a PDF, send them this.',
+    line: 'If a band or a manager you work with still sends the day sheet as a PDF, send them this.',
     copy: 'Copy link',
     copied: 'Link copied',
     // What the button copies: the home.
@@ -590,8 +590,8 @@ export const WHO = {
       'Nobody else. A show has no public page.',
     ],
   },
-  roadbook: {
-    h2: 'The roadbook is the same for everyone on the show',
+  daySheet: {
+    h2: 'The day sheet is the same for everyone on the show',
     lines: [
       'The itinerary, the venue notes, the contacts, the riders and the crew list.',
       'The crew’s phone numbers and emails are shared with the people on that show, and nobody else.',
@@ -690,14 +690,14 @@ export const CONTACT = {
 export const APP_PAGE = {
   meta: {
     title: 'Beckstage · Get the app',
-    description: 'Beckstage for iPhone and Android: the roadbook with no signal, your invites as notifications, and receipts straight from the camera.',
+    description: 'Beckstage for iPhone and Android: the day sheet with no signal, your invites as notifications, and receipts straight from the camera.',
   },
   label: 'Get the app',
   h1: 'Take Beckstage on the road.',
   sub: 'For iPhone and Android. Same account, same shows.',
   qr: 'Scan with your phone',
   lines: [
-    'The roadbook is there even with no signal.',
+    'The day sheet is there even with no signal.',
     'Invites and changes reach you as notifications.',
     'Photograph a receipt and it’s on the show’s accounts.',
   ],
@@ -800,7 +800,7 @@ export const PRICING = {
     desc: 'Being invited is always free. No plan to choose, no card, no trial.',
     feats: [
       'Your role and your fee on every invite',
-      'The roadbook on your phone',
+      'The day sheet on your phone',
       'Your expenses, with a photo of the receipt',
       'Your balance with whoever organized',
       'Tour managers: the production, when you’re put in charge',
