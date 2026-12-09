@@ -12,6 +12,8 @@ import { COUNT, NEXT_DAY, NEXT_ITEMS } from './show';
 
 const lena = SHOW.crew.sound;
 const piotr = SHOW.crew.driver;
+const ruben = SHOW.crew.musician;
+const [ada, , jonah] = SHOW.band;
 
 /* ---- 1 · the new booking, filled (app/create-booking.tsx, phone) ---------- */
 export function PhoneNewBooking() {
@@ -136,19 +138,22 @@ export function OpenWorksheet({ size = 'web' }: { size?: 'web' | 'mobile' }) {
   const rows = [
     { item: lena.name, cat: 'Crew fee', dot: '#f47340', payer: SHOW.representation, entity: true, date: '02 Sep', receipt: 'balance', v: '300.00' },
     { item: piotr.name, cat: 'Crew fee', dot: '#f47340', payer: SHOW.representation, entity: true, date: '02 Sep', receipt: 'balance', v: '200.00' },
-    { item: 'Fuel', cat: 'Travel', dot: '#5b8cc4', payer: piotr.name, entity: false, date: '12 Sep', receipt: 'file', v: '250.00' },
+    { item: ruben.name, cat: 'Crew fee', dot: '#f47340', payer: SHOW.representation, entity: true, date: '02 Sep', receipt: 'balance', v: '250.00' },
+    { item: 'Diesel', cat: 'Travel', dot: '#5b8cc4', payer: ada, entity: false, date: '12 Sep', receipt: 'file', v: '115.00' },
+    { item: 'Drumheads', cat: 'Equipment', dot: '#a8917c', payer: jonah, entity: false, date: '11 Sep', receipt: 'file', v: '65.00' },
+    { item: 'Gaffer tape', cat: 'Equipment', dot: '#a8917c', payer: SHOW.tourManager, entity: false, date: '12 Sep', receipt: 'file', v: '30.00' },
   ];
   return (
     <div className={'ax-piece ax-ws' + (web ? '' : ' is-mobile')}>
       <div className="ax-sheetlabel"><i></i>SUMMARY</div>
       <div className="ax-card ax-wf">
         <Row op="" label="Total fee" sub="Flat Fee" v="6,000.00" />
-        <Row op="−" label="Expenses" sub="3 items" v="750.00" />
-        <Row op="=" label="After expenses" v="5,250.00" kind="subtotal" />
+        <Row op="−" label="Expenses" sub="6 items" v="960.00" />
+        <Row op="=" label="After expenses" v="5,040.00" kind="subtotal" />
         <Row op="−" label={SHOW.representation} sub="Commission · 15% gross" v="900.00" />
-        <Row op="=" label="Artist earnings" sub={SHOW.artist} v="4,350.00" kind="accent" />
+        <Row op="=" label="Artist earnings" sub={SHOW.artist} v="4,140.00" kind="accent" />
       </div>
-      <div className="ax-sheetlabel ax-ws-label"><i></i>EXPENSES<span className="ax-tally"><Mdi d={mdiPaperclip} size={10} color="#2c7449" />1/1</span></div>
+      <div className="ax-sheetlabel ax-ws-label"><i></i>EXPENSES<span className="ax-tally"><Mdi d={mdiPaperclip} size={10} color="#2c7449" />3/3</span></div>
       {web ? null : (
         <div className="ax-ledger">
           <div className="ax-lg-row is-head"><span className="ax-lg-n">#</span><span className="ax-lg-item">ITEM</span><span className="ax-lg-mamt">AMOUNT</span></div>
@@ -165,7 +170,7 @@ export function OpenWorksheet({ size = 'web' }: { size?: 'web' | 'mobile' }) {
               <span className="ax-lg-mamt"><Cell v={r.v} size={12} /></span>
             </div>
           ))}
-          <div className="ax-lg-foot"><span>TOTAL · 3 ITEMS</span><Cell v="750.00" size={14} strong /></div>
+          <div className="ax-lg-foot"><span>TOTAL · 6 ITEMS</span><Cell v="960.00" size={14} strong /></div>
         </div>
       )}
       {web ? (
@@ -188,14 +193,14 @@ export function OpenWorksheet({ size = 'web' }: { size?: 'web' | 'mobile' }) {
               <span className="ax-lg-amt"><Cell v={r.v} /></span>
             </div>
           ))}
-          <div className="ax-lg-foot"><span>TOTAL · 3 ITEMS</span><Cell v="750.00" size={15} strong /></div>
+          <div className="ax-lg-foot"><span>TOTAL · 6 ITEMS</span><Cell v="960.00" size={15} strong /></div>
         </div>
       ) : null}
     </div>
   );
 }
 
-/** The receipt the fuel row's paperclip opens: a phone photo of it. */
+/** The receipt the diesel row's paperclip opens: a phone photo of it. */
 export function ReceiptPhoto() {
   return (
     <div className="ax-receipt-photo">
@@ -205,10 +210,10 @@ export function ReceiptPhoto() {
         <div className="ax-rc-rule"></div>
         <div className="ax-rc-row"><span>12.09.2026</span><span>08:52</span></div>
         <div className="ax-rc-row"><span>Zapfsäule 4</span><span>Diesel</span></div>
-        <div className="ax-rc-row"><span>138,89 l × 1,800</span><span>250,00</span></div>
+        <div className="ax-rc-row"><span>63,89 l × 1,800</span><span>115,00</span></div>
         <div className="ax-rc-rule"></div>
-        <div className="ax-rc-row is-total"><span>SUMME EUR</span><span>250,00</span></div>
-        <div className="ax-rc-row"><span>Karte</span><span>250,00</span></div>
+        <div className="ax-rc-row is-total"><span>SUMME EUR</span><span>115,00</span></div>
+        <div className="ax-rc-row"><span>Karte</span><span>115,00</span></div>
         <div className="ax-rc-rule is-dash"></div>
         <div className="ax-rc-thanks">Vielen Dank · Gute Fahrt</div>
       </div>
@@ -249,10 +254,10 @@ export function PhoneAddExpense() {
       <div className="ax-m ax-ex">
         <div className="ax-ex-head"><span className="ax-ex-cancel">Cancel</span><span className="ax-ex-title">Add expense</span><span className="ax-ex-save">Save</span></div>
         <div className="ax-ex-body">
-          <div className="ax-ex-field"><div className="ax-label">DESCRIPTION</div><div className="ax-ex-input">Fuel</div></div>
+          <div className="ax-ex-field"><div className="ax-label">DESCRIPTION</div><div className="ax-ex-input">Diesel</div></div>
           <div className="ax-ex-field">
             <div className="ax-label">AMOUNT</div>
-            <div className="ax-ex-amount"><span>€</span><b>250</b></div>
+            <div className="ax-ex-amount"><span>€</span><b>115</b></div>
             <div className="ax-ex-hint">Only EUR is supported at the moment.</div>
           </div>
           <div className="ax-ex-field">
@@ -268,11 +273,11 @@ export function PhoneAddExpense() {
           <div className="ax-ex-field">
             <div className="ax-label">PAID BY</div>
             <div className="ax-ex-payer">
-              <Initials name={piotr.name} size={30} bg="#f6ece1" color="#3a312b" />
-              <div><b>{piotr.name}</b><span>{piotr.role}</span></div>
+              <Initials name={ada} size={30} bg="#f6ece1" color="#3a312b" />
+              <div><b>{ada}</b><span>Musician</span></div>
               <Mdi d={mdiChevronDown} size={16} color="#6b5d54" />
             </div>
-            <div className="ax-ex-hint">Piotr paid it out of their own pocket and gets it back when the booking closes.</div>
+            <div className="ax-ex-hint">Ada paid it out of their own pocket and gets it back when the booking closes.</div>
           </div>
           <div className="ax-ex-field">
             <div className="ax-ex-labelrow"><span className="ax-label">RECEIPT</span><span className="ax-ex-opt">Optional</span></div>
