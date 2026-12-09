@@ -19,12 +19,13 @@ export interface Item {
   who: string[];
 }
 
-/* Invented, like the venue and its street: there is no Hotel Spätlicht. It is
+/* Invented, like the venue and its street: there is no Parkside Hotel in
+   Berlin (checked 2026-12-09; avoid Hotel Orion, which exists). It is
    also in the day sheet (public/files) and in public/img/day-sheet-p1.jpg.
    The stay is titled `Hotel` and the place carries the name, so a row reads
    `Check in Hotel` on one line at a phone's width. */
 const STAY = 'Hotel';
-const HOTEL = 'Hotel Spätlicht';
+const HOTEL = 'Parkside Hotel';
 const everyone = [tourManager, crew.sound.name, crew.driver.name, ada, felix, jonah];
 
 /* The itinerary's six items, one of each type and the day's times, as the app
@@ -37,7 +38,7 @@ export const ITEMS: Item[] = [
     who: [crew.driver.name, tourManager, crew.sound.name, ada, felix, jonah] },
   { id: 'checkin', start: '13:00', title: `Check in ${STAY}`, place: `${HOTEL}, Berlin`, kind: 'housing', who: everyone },
   { id: 'loadin', start: '15:00', title: 'Load-in', place: 'Aurora Hall, Berlin', kind: 'event',
-    note: 'Rear dock on the Schillingbrücke side. Ask for Jonas at the stage door.',
+    note: 'Rear dock, through the gate on the river side. Ask for Jonas at the stage door.',
     who: [tourManager, crew.sound.name, crew.driver.name] },
   { id: 'soundcheck', start: '17:00', end: '17:45', title: 'Soundcheck', place: 'Aurora Hall, Berlin', kind: 'event',
     who: [crew.sound.name, ada, felix, jonah, crew.musician.name] },

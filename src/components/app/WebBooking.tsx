@@ -70,8 +70,8 @@ export function VenueBlock() {
       <div className="ax-venue">
         <div className="ax-venue-addr"><span>{SHOW.address}</span><Pill icon={mdiMapOutline} label="Open" /></div>
         <div className="ax-venue-fields">
-          <div className="ax-venue-field"><span>LOAD-IN</span><p>Rear dock on the Schillingbrücke side. Stage door open from 15:00 to 01:00.</p></div>
-          <div className="ax-venue-field"><span>PARKING</span><p>One van in the courtyard. Gate code from the house manager.</p></div>
+          <div className="ax-venue-field"><span>LOAD-IN</span><p>Rear dock, through the gate on the river side. Ask for Jonas at the stage door.</p></div>
+          <div className="ax-venue-field"><span>PARKING</span><p>One van in the courtyard.</p></div>
         </div>
         <div className="ax-riders"><div className="ax-riders-label">Venue Riders</div><span className="ax-chip"><Mdi d={mdiPaperclip} size={12} color="#c84300" />Aurora Hall – Tech Rider.pdf</span></div>
       </div>
@@ -83,7 +83,9 @@ export function ContactsBlock() {
   return (
     <Block icon={mdiCardAccountPhone} title="Contacts">
       <div className="ax-group">
-        <Person name={SHOW.contact.name} role={SHOW.contact.role}><span className="ax-pills"><Pill icon={mdiPhone} label="Call" /><Pill icon={mdiEmailOutline} label="Email" /></span></Person>
+        {[SHOW.production, SHOW.contact].map((c) => (
+          <Person key={c.name} name={c.name} role={c.role}><span className="ax-pills"><Pill icon={mdiPhone} label="Call" /><Pill icon={mdiEmailOutline} label="Email" /></span></Person>
+        ))}
       </div>
     </Block>
   );
@@ -185,8 +187,10 @@ export function BookingPane() {
 
 export default function WebBooking() {
   return (
-    // 800 high: the whole itinerary (both days) and the Accounting block fit.
-    <Browser width={1120} height={800} url="app.beckstage.music/bookings">
+    // 848 high: the whole itinerary (both days) and the Accounting block fit,
+    // with the venue's two contacts (it was 800 with one). The home's stage is
+    // 540 high: (848 + 36) × 0.57 + the tag still fits under it.
+    <Browser width={1120} height={848} url="app.beckstage.music/bookings">
       <div className="ax-web"><Rail /><BookingPane /></div>
     </Browser>
   );
