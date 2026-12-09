@@ -115,8 +115,11 @@ export type MomentId = (typeof ONE_SHOW.moments)[number]['id'];
    every picture: listed in the handoff. The address is invented too: there
    is no Auroraufer in Berlin. It is also in the day sheet and the accounts
    PDF (public/files) and in public/img/day-sheet-p1.jpg, so changing it means
-   making those again. So is the hotel on the itinerary (Hotel Spätlicht,
-   src/components/app/show.ts). The hotel and the dinner are the promoter's:
+   making those again. So is the hotel on the itinerary (Parkside Hotel,
+   src/components/app/show.ts), and so are the venue's two contacts: Mia
+   Schulz, who advanced the show, and Jonas Becker, at the stage door on the
+   day (Filipe, 2026-12-09: a plain hotel name, no street or bridge names
+   that mean nothing outside Berlin, two contacts at the venue). The hotel and the dinner are the promoter's:
    neither is an expense. Six expenses (Filipe, 2026-12-09: never crew fees
    alone): the three crew fees, 300 + 200 + 250, and what three people bought
    on the road, diesel 115 (Ada), drumheads 65 (Jonah), gaffer tape 30 (Sam).
@@ -137,6 +140,7 @@ export const SHOW = {
     musician: { name: 'Ruben Silva', role: 'Musician', fee: '€250' },
   },
   contact: { name: 'Jonas Becker', role: 'Stage Manager' },
+  production: { name: 'Mia Schulz', role: 'Production Manager' },
   /* Halden Artists' other artists and their dates (the audience pages): today
      is Mon 31 Aug 2026, so the example show is in 12 days. Venues invented. */
   roster: ['Glass Harbour', 'Nadia Moreno', 'The Sundowners'],
@@ -184,7 +188,7 @@ export const FRAGMENTS = {
     items: [
       { id: 'travel', start: '09:30', end: '12:15', title: 'Travel to Berlin', place: 'Leipzig → Aurora Hall', kind: 'travel',
         who: ['/avatars/crew-driver.webp', '/avatars/crew-tm.webp', '/avatars/crew-foh.webp', '/avatars/user-4.webp'] },
-      { id: 'checkin', start: '13:00', end: '', title: 'Check in Hotel', place: 'Hotel Spätlicht, Berlin', kind: 'housing',
+      { id: 'checkin', start: '13:00', end: '', title: 'Check in Hotel', place: 'Parkside Hotel, Berlin', kind: 'housing',
         who: ['/avatars/crew-driver.webp', '/avatars/crew-tm.webp', '/avatars/crew-foh.webp', '/avatars/user-4.webp'] },
       { id: 'loadin', start: '15:00', end: '', title: 'Load-in', place: 'Aurora Hall, Berlin', kind: 'event',
         who: ['/avatars/crew-tm.webp', '/avatars/crew-foh.webp', '/avatars/crew-driver.webp'] },
@@ -195,14 +199,14 @@ export const FRAGMENTS = {
     open: {
       item: 'loadin',
       location: { label: 'Location', address: 'Auroraufer 12, 10179 Berlin', action: 'Open in maps' },
-      notes: { label: 'Notes', text: 'Rear dock on the Schillingbrücke side. Ask for Jonas at the stage door.' },
+      notes: { label: 'Notes', text: 'Rear dock, through the gate on the river side. Ask for Jonas at the stage door.' },
       attachments: { label: 'Attachments · 1', file: 'Aurora Hall – Stage plot.pdf' },
     },
   },
   venue: {
     notes: [
-      { icon: 'truck', label: 'Load in / load out', text: 'Rear dock on the Schillingbrücke side. Stage door open from 15:00 to 01:00.' },
-      { icon: 'parking', label: 'Parking', text: 'One van in the courtyard. Gate code from the house manager.' },
+      { icon: 'truck', label: 'Load in / load out', text: 'Rear dock, through the gate on the river side. Ask for Jonas at the stage door.' },
+      { icon: 'parking', label: 'Parking', text: 'One van in the courtyard.' },
     ],
     contact: { name: 'Jonas Becker', role: 'Stage Manager', phone: '+49 30 5557 2194', action: 'Call' },
     rider: { name: 'Aurora Hall – Tech Rider.pdf', size: '1.2 MB', action: 'Download' },
