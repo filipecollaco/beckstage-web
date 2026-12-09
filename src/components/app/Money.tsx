@@ -3,7 +3,7 @@
    Accounts: the Accounting block of the show's Overview once the books are
    closed (OverviewMoneyBody, `closed`): Fee, Expenses, Net, then each member
    of the band with their share of the artist earnings. Three equal shares are
-   33.33 / 33.33 / 33.34 % (closeEarnings), €1,450 each.
+   33.33 / 33.33 / 33.34 % (closeEarnings), €1,380 each.
 
    Balance: one pair (CounterpartyDetail). Crew fees are paid by the show's
    organizer, so the Sound Engineer's €300 sits between Halden Artists and
@@ -26,15 +26,15 @@ export function Accounts() {
         <div className="ax-block-body ax-money">
           <div className="ax-figures">
             <div><span>FEE</span><b>€6,000</b></div>
-            <div><span>EXPENSES</span><b>−€750</b></div>
-            <div><span>NET</span><b>€5,250</b></div>
+            <div><span>EXPENSES</span><b>−€960</b></div>
+            <div><span>NET</span><b>€5,040</b></div>
           </div>
           <div>
             {SHOW.band.map((name, i) => (
               <div key={name} className={'ax-member' + (i > 0 ? ' is-ruled' : '')}>
                 <Initials name={name} size={26} />
                 <div className="ax-member-text"><div className="ax-member-name">{name}</div><div className="ax-member-share">{shares[i]}% of the artist earnings</div></div>
-                <b className="ax-member-amount">€1,450</b>
+                <b className="ax-member-amount">€1,380</b>
               </div>
             ))}
           </div>
@@ -99,9 +99,11 @@ export function BalanceForCrew() {
 }
 
 /** /managers-and-agents: Halden Artists with a member of the band, after the
- *  books closed: her share of the artist earnings (FEE_SPLIT, `Artist earnings`). */
+ *  books closed: his share of the artist earnings (FEE_SPLIT, `Artist earnings`).
+ *  Felix, because Ada and Jonah are also owed what they bought on the road,
+ *  so their pair would not be the share alone. */
 export function BalanceWithMember() {
-  return <Pair name={SHOW.band[0]} kind="USER" direction="pay" amount="€1,450" title="Artist earnings" meta={SHOW_META} />;
+  return <Pair name={SHOW.band[1]} kind="USER" direction="pay" amount="€1,380" title="Artist earnings" meta={SHOW_META} />;
 }
 
 /** The money cell (ledger/Money): a faint € in its own slot, the number in
@@ -130,10 +132,10 @@ export function Waterfall() {
       <div className="ax-sheetlabel"><i></i>SUMMARY</div>
       <div className="ax-card ax-wf">
         <Row op="" label="Total fee" sub="Flat Fee" v="6,000.00" />
-        <Row op="−" label="Expenses" sub="3 items" v="750.00" />
-        <Row op="=" label="After expenses" v="5,250.00" kind="subtotal" />
+        <Row op="−" label="Expenses" sub="6 items" v="960.00" />
+        <Row op="=" label="After expenses" v="5,040.00" kind="subtotal" />
         <Row op="−" label={SHOW.representation} sub="Commission · 15% gross" v="900.00" />
-        <Row op="=" label="Artist earnings" sub={SHOW.artist} v="4,350.00" kind="accent" />
+        <Row op="=" label="Artist earnings" sub={SHOW.artist} v="4,140.00" kind="accent" />
         <div className="ax-wf-caption">DIVIDED INDIVIDUALLY</div>
         {SHOW.band.map((n, i) => (
           <div key={n} className="ax-wrow is-split">
@@ -143,7 +145,7 @@ export function Waterfall() {
               <div className="ax-wf-name"><Mdi d={mdiStar} size={10} color="#ff8f00" />{n}</div>
               <div className="ax-wrow-sub">{i === 2 ? '33.34' : '33.33'}% of the artist earnings</div>
             </div>
-            <Cell v="1,450.00" size={15} />
+            <Cell v="1,380.00" size={15} />
           </div>
         ))}
       </div>
@@ -152,7 +154,7 @@ export function Waterfall() {
 }
 
 /** /artists: the close's question (EarningsQuestion), Individual chosen:
- *  three equal shares of the €4,350, €1,450 each. */
+ *  three equal shares of the €4,140, €1,380 each. */
 export function EarningsQuestion() {
   const shares = ['33.33', '33.33', '33.34'];
   const Radio = ({ on }: { on: boolean }) => (
@@ -165,7 +167,7 @@ export function EarningsQuestion() {
         <Radio on={false} />
         <div className="ax-eq-body">
           <div className="ax-eq-title">Collective — the artist is paid as one</div>
-          <p className="ax-eq-note">The whole €4,350 goes to the artist balance. No member is owed anything personally.</p>
+          <p className="ax-eq-note">The whole €4,140 goes to the artist balance. No member is owed anything personally.</p>
         </div>
       </div>
       <div className="ax-eq-opt is-on">
@@ -179,7 +181,7 @@ export function EarningsQuestion() {
                 <Initials name={n} size={28} bg="#fbe0d1" />
                 <span className="ax-eq-name">{n}</span>
                 <span className="ax-eq-pct"><b>{shares[i]}</b><i>%</i></span>
-                <span className="ax-eq-money"><i>€</i><b>1,450.00</b></span>
+                <span className="ax-eq-money"><i>€</i><b>1,380.00</b></span>
               </div>
             ))}
             <span className="ax-eq-sum"><Mdi d={mdiCheck} size={11} color="#2c7449" />Adds up to 100%</span>

@@ -173,8 +173,8 @@ export function BookingPane() {
           <Block icon={mdiCalculator} title="Accounting">
             <div className="ax-figures">
               <div><span>FEE</span><b>€6,000</b></div>
-              <div><span>EXPENSES</span><b>−€750</b></div>
-              <div><span>NET</span><b>€5,250</b></div>
+              <div><span>EXPENSES</span><b>−€960</b></div>
+              <div><span>NET</span><b>€5,040</b></div>
             </div>
           </Block>
         </div>

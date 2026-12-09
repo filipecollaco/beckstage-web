@@ -117,8 +117,11 @@ export type MomentId = (typeof ONE_SHOW.moments)[number]['id'];
    PDF (public/files) and in public/img/day-sheet-p1.jpg, so changing it means
    making those again. So is the hotel on the itinerary (Hotel Spätlicht,
    src/components/app/show.ts). The hotel and the dinner are the promoter's:
-   neither is an expense. Amounts add up: 6,000 − 750 = 5,250;
-   − 900 commission = 4,350; ÷ 3 members = 1,450. */
+   neither is an expense. Six expenses (Filipe, 2026-12-09: never crew fees
+   alone): the three crew fees, 300 + 200 + 250, and what three people bought
+   on the road, diesel 115 (Ada), drumheads 65 (Jonah), gaffer tape 30 (Sam).
+   Amounts add up: 6,000 − 960 = 5,040; − 900 commission = 4,140;
+   ÷ 3 members = 1,380. The Instagram posts use the same figures. */
 export const SHOW = {
   artist: 'The Sundowners',
   venue: 'Aurora Hall',
@@ -207,14 +210,14 @@ export const FRAGMENTS = {
   books: {
     title: 'Accounting',
     /* The fee leads; the rest of the open summary is quieter. */
-    summaryOpen: { lead: '€6,000 fee', rest: ' · 3 expenses · €5,250 net' },
-    summaryLocked: '€5,250 net',
+    summaryOpen: { lead: '€6,000 fee', rest: ' · 6 expenses · €5,040 net' },
+    summaryLocked: '€5,040 net',
     rows: [
       { op: '', label: 'Total fee', sub: 'Flat Fee', amount: '€6,000', kind: 'row' },
-      { op: '−', label: 'Expenses', sub: '3 items', amount: '€750', kind: 'row' },
-      { op: '=', label: 'After expenses', sub: '', amount: '€5,250', kind: 'subtotal' },
+      { op: '−', label: 'Expenses', sub: '6 items', amount: '€960', kind: 'row' },
+      { op: '=', label: 'After expenses', sub: '', amount: '€5,040', kind: 'subtotal' },
       { op: '−', label: 'Commissions', sub: '1 recipient', amount: '€900', kind: 'row' },
-      { op: '=', label: 'Artist earnings', sub: '', amount: '€4,350', kind: 'accent' },
+      { op: '=', label: 'Artist earnings', sub: '', amount: '€4,140', kind: 'accent' },
     ],
     band: 'Books still open — close to lock.',
     close: 'Close & lock',
