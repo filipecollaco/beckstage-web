@@ -34,6 +34,14 @@ export const LINKS = {
   daySheetFile: '/files/the-sundowners-aurora-hall-day-sheet.pdf',
   accountsPdf: '/files/the-sundowners-aurora-hall-accounts.pdf',
   accountsXlsx: '/files/the-sundowners-aurora-hall-accounts.xlsx',
+  /* Not linked from any page: the Instagram post on a show's accounts (How a
+     Show Runs 02) sends these by DM. A smaller show of the same band, so the
+     post doesn't speak only to bands on €6,000: Lantern Room, Dresden (venue
+     and street invented), Fri 15 May 2026. €2,000 − €350 crew fees − €150 on
+     the road = €1,500; − 15% of net = €225; = €1,275 ÷ 3 = €425 each, and Ada
+     and Jonah get back €90 and €60. Made with the app's own exporter. */
+  lanternAccountsPdf: '/files/the-sundowners-lantern-room-accounts.pdf',
+  lanternAccountsXlsx: '/files/the-sundowners-lantern-room-accounts.xlsx',
   whoSeesWhat: '/who-sees-what',
   appPage: '/app',
   contact: '/contact',
