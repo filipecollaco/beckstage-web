@@ -130,7 +130,8 @@ export type MomentId = (typeof ONE_SHOW.moments)[number]['id'];
    that mean nothing outside Berlin, two contacts at the venue). The hotel and the dinner are the promoter's:
    neither is an expense. Six expenses (Filipe, 2026-12-09: never crew fees
    alone): the three crew fees, 300 + 200 + 250, and what three people bought
-   on the road, diesel 115 (Ada), drumheads 65 (Jonah), gaffer tape 30 (Sam).
+   on the road, diesel 115 (Ada), backline rental 65 (Jonah;
+   Filipe, 2026-12-14: was drumheads), gaffer tape 30 (Sam).
    Amounts add up: 6,000 − 960 = 5,040; − 900 commission = 4,140;
    ÷ 3 members = 1,380. The Instagram posts use the same figures. */
 export const SHOW = {
