@@ -140,7 +140,7 @@ export function OpenWorksheet({ size = 'web' }: { size?: 'web' | 'mobile' }) {
     { item: piotr.name, cat: 'Crew fee', dot: '#f47340', payer: SHOW.representation, entity: true, date: '02 Sep', receipt: 'balance', v: '200.00' },
     { item: ruben.name, cat: 'Crew fee', dot: '#f47340', payer: SHOW.representation, entity: true, date: '02 Sep', receipt: 'balance', v: '250.00' },
     { item: 'Diesel', cat: 'Travel', dot: '#5b8cc4', payer: ada, entity: false, date: '12 Sep', receipt: 'file', v: '115.00' },
-    { item: 'Drumheads', cat: 'Equipment', dot: '#a8917c', payer: jonah, entity: false, date: '11 Sep', receipt: 'file', v: '65.00' },
+    { item: 'Backline rental', cat: 'Equipment', dot: '#a8917c', payer: jonah, entity: false, date: '12 Sep', receipt: 'file', v: '65.00' },
     { item: 'Gaffer tape', cat: 'Equipment', dot: '#a8917c', payer: SHOW.tourManager, entity: false, date: '12 Sep', receipt: 'file', v: '30.00' },
   ];
   return (
